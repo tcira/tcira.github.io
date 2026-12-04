@@ -90,5 +90,40 @@ h1, h2, h3, h4, h5, .font-display {
 
 .chakra-card:hover .team-avatar {
   border-color: #0284c7;
-  transform: scale(1.02);
+  transform: scale(1.03);
+}
+
+/* Scroll-triggered reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Team card top accent & polish */
+.team-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.team-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0284c7, #4f46e5);
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.team-card:hover::before {
+  opacity: 1;
 }
