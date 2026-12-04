@@ -30,26 +30,26 @@
 
       <!-- Navbar -->
       <header class="sticky top-0 z-40 tcira-nav">
-        <div class="navbar max-w-6xl mx-auto px-4 sm:px-6 h-[70px]">
-          <div class="navbar-start">
-            <label for="mobile-drawer" aria-label="open sidebar" class="btn btn-ghost btn-square lg:hidden text-slate-200 mr-2">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <label for="mobile-drawer" aria-label="open sidebar" class="btn btn-ghost btn-sm btn-square lg:hidden text-slate-200">
               <i class="fas fa-bars text-lg"></i>
             </label>
             <a href="#home" class="flex items-center gap-3 text-white font-display font-bold text-lg tracking-tight">
-              <img src="TCIRA_Final.svg" alt="TCIRA Lab Logo" class="h-[46px] w-auto">
+              <img src="TCIRA_Final.svg" alt="TCIRA Lab Logo" class="h-[39px] w-auto">
               <span>TCIRA Lab</span>
             </a>
           </div>
-          <div class="navbar-end hidden lg:flex">
-            <ul class="menu menu-horizontal px-1 gap-1">
-              <li><a href="#home" class="nav-link rounded-lg font-medium text-sm">Home</a></li>
-              <li><a href="#news" class="nav-link rounded-lg font-medium text-sm">News</a></li>
-              <li><a href="#publications" class="nav-link rounded-lg font-medium text-sm">Publications</a></li>
-              <li><a href="#research" class="nav-link rounded-lg font-medium text-sm">Ongoing Projects</a></li>
-              <li><a href="#team" class="nav-link rounded-lg font-medium text-sm">Team</a></li>
-              <li><a href="#contact" class="nav-link rounded-lg font-medium text-sm">Contact</a></li>
+          <nav class="hidden lg:flex items-center">
+            <ul class="flex items-center gap-1 list-none m-0 p-0">
+              <li><a href="#home" class="nav-link px-3.5 py-2 rounded-lg font-medium text-[15px]">Home</a></li>
+              <li><a href="#news" class="nav-link px-3.5 py-2 rounded-lg font-medium text-[15px]">News</a></li>
+              <li><a href="#publications" class="nav-link px-3.5 py-2 rounded-lg font-medium text-[15px]">Publications</a></li>
+              <li><a href="#research" class="nav-link px-3.5 py-2 rounded-lg font-medium text-[15px]">Ongoing Projects</a></li>
+              <li><a href="#team" class="nav-link px-3.5 py-2 rounded-lg font-medium text-[15px]">Team</a></li>
+              <li><a href="#contact" class="nav-link px-3.5 py-2 rounded-lg font-medium text-[15px]">Contact</a></li>
             </ul>
-          </div>
+          </nav>
         </div>
       </header>
 
@@ -68,7 +68,7 @@
 
       <!-- News Section -->
       <section id="news" class="py-16 px-4 sm:px-6 bg-slate-50 border-b border-slate-200 reveal">
-        <div class="max-w-5xl mx-auto">
+        <div class="max-w-6xl mx-auto">
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 pb-3 mb-8 border-b-2 border-slate-200">
             News
           </h2>
@@ -87,7 +87,7 @@
 
       <!-- Publications Section -->
       <section id="publications" class="py-16 px-4 sm:px-6 bg-white reveal">
-        <div class="max-w-5xl mx-auto">
+        <div class="max-w-6xl mx-auto">
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 pb-3 mb-8 border-b-2 border-slate-200">
             Publications
           </h2>
@@ -148,7 +148,7 @@
 
       <!-- Ongoing Projects Section -->
       <section id="research" class="py-16 px-4 sm:px-6 bg-slate-50 border-y border-slate-200 reveal">
-        <div class="max-w-5xl mx-auto">
+        <div class="max-w-6xl mx-auto">
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 pb-3 mb-8 border-b-2 border-slate-200">
             Ongoing Projects
           </h2>
@@ -261,7 +261,7 @@
 
       <!-- Footer / Contact Section -->
       <footer id="contact" class="bg-slate-950 text-slate-300 border-t border-slate-800">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
             <h5 class="font-display font-bold text-white text-lg mb-2">TCIRA Lab</h5>
             <p class="text-slate-400 text-sm leading-relaxed mb-3">
@@ -293,7 +293,7 @@
       <label for="mobile-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
       <div class="w-64 min-h-full bg-white flex flex-col">
         <div class="bg-slate-900 p-6 flex items-center justify-center">
-          <img src="TCIRA_Final.svg" alt="TCIRA Lab Logo" class="h-[108px] w-auto">
+          <img src="TCIRA_Final.svg" alt="TCIRA Lab Logo" class="h-[92px] w-auto">
         </div>
         <ul class="menu p-4 gap-1 text-slate-800 font-medium">
           <li><a href="#home" onclick="document.getElementById('mobile-drawer').checked=false">Home</a></li>

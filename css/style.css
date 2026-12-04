@@ -36,21 +36,21 @@ h1, h2, h3, h4, h5, .font-display {
 
 /* Navbar */
 .tcira-nav {
-  background: rgba(15, 23, 42, 0.92);
+  background: rgba(15, 23, 42, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .tcira-nav a.nav-link {
-  color: #cbd5e1;
+  color: #e2e8f0;
   transition: color 0.18s ease, background-color 0.18s ease;
 }
 
 .tcira-nav a.nav-link:hover,
 .tcira-nav a.nav-link.active {
   color: #38bdf8;
-  background-color: rgba(56, 189, 248, 0.08);
+  background-color: rgba(56, 189, 248, 0.1);
 }
 
 /* Hero */
@@ -60,8 +60,8 @@ h1, h2, h3, h4, h5, .font-display {
 }
 
 .hero-logo {
-  max-width: 340px;
-  width: 82%;
+  max-width: 290px;
+  width: 75%;
   height: auto;
 }
 
@@ -78,12 +78,17 @@ h1, h2, h3, h4, h5, .font-display {
   border-color: #93c5fd;
 }
 
-/* Team portrait */
+/* Team portrait — perfect circle */
 .team-avatar {
-  width: 142px;
-  height: 142px;
+  width: 136px;
+  height: 136px;
+  min-width: 136px;
+  min-height: 136px;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 9999px;
+  object-position: center top;
+  border-radius: 50%;
+  display: block;
   border: 3px solid #e2e8f0;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
