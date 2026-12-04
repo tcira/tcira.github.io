@@ -80,21 +80,21 @@ h1, h2, h3, h4, h5, .font-display {
 
 /* Team portrait — perfect circle */
 .team-avatar {
-  width: 136px;
-  height: 136px;
-  min-width: 136px;
-  min-height: 136px;
+  width: 132px;
+  height: 132px;
+  min-width: 132px;
+  min-height: 132px;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center top;
   border-radius: 50%;
   display: block;
-  border: 3px solid #e2e8f0;
+  border: 2px solid #334155;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.chakra-card:hover .team-avatar {
-  border-color: #0284c7;
+.terminal-card:hover .team-avatar {
+  border-color: #38bdf8;
   transform: scale(1.03);
 }
 
@@ -111,24 +111,52 @@ h1, h2, h3, h4, h5, .font-display {
   transform: translateY(0);
 }
 
-/* Team card top accent & polish */
-.team-card {
-  position: relative;
+/* Terminal console style team card */
+.terminal-card {
+  background-color: #0b1120;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
   overflow: hidden;
+  box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.35);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.team-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #0284c7, #4f46e5);
-  opacity: 0.85;
-  transition: opacity 0.2s ease;
+.terminal-card:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+  box-shadow: 0 16px 32px -10px rgba(2, 132, 199, 0.28);
 }
 
-.team-card:hover::before {
-  opacity: 1;
+.terminal-bar {
+  background-color: #111827;
+  border-bottom: 1px solid #1e293b;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.terminal-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.terminal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.terminal-dot.red { background-color: #ef4444; }
+.terminal-dot.yellow { background-color: #f59e0b; }
+.terminal-dot.green { background-color: #22c55e; }
+
+.terminal-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #94a3b8;
 }
