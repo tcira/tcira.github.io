@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="winter">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TCIRA Lab — The Center for Innovation and Research in AI</title>
   <link rel="icon" type="image/svg+xml" href="TCIRA_Final.svg">
 
-  <!-- Google Fonts & Material Icons -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
-  <!-- Materialize CSS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <!-- daisyUI + Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Font Awesome & Academicons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -22,251 +22,290 @@
   <!-- Custom Styles -->
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="bg-base-100 text-base-content">
 
-  <!-- Navbar -->
-  <div class="navbar-fixed">
-    <nav>
-      <div class="nav-wrapper container">
-        <a id="logo-container" href="#home" class="brand-logo">
-          <img src="TCIRA_Final.svg" alt="TCIRA Lab Logo">
-          <span>TCIRA Lab</span>
-        </a>
-        <a href="#" data-target="nav-mobile" class="sidenav-trigger">
-          <i class="material-icons">menu</i>
-        </a>
-        <ul class="right hide-on-med-and-down">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#news">News</a></li>
-          <li><a href="#publications">Publications</a></li>
-          <li><a href="#research">Ongoing Projects</a></li>
-          <li><a href="#team">Team</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-    </nav>
-  </div>
+  <div class="drawer">
+    <input id="mobile-drawer" type="checkbox" class="drawer-toggle" />
+    <div class="drawer-content flex flex-col">
 
-  <!-- Mobile SideNav -->
-  <ul id="nav-mobile" class="sidenav">
-    <li>
-      <div class="sidenav-header">
-        <img src="TCIRA_Final.svg" alt="TCIRA Lab Logo">
-      </div>
-    </li>
-    <li><a class="sidenav-close" href="#home">Home</a></li>
-    <li><a class="sidenav-close" href="#news">News</a></li>
-    <li><a class="sidenav-close" href="#publications">Publications</a></li>
-    <li><a class="sidenav-close" href="#research">Ongoing Projects</a></li>
-    <li><a class="sidenav-close" href="#team">Team</a></li>
-    <li><a class="sidenav-close" href="#contact">Contact</a></li>
-  </ul>
-
-  <!-- Home / Hero Section -->
-  <div id="home" class="scrollspy">
-    <div class="container center">
-      <img class="header-logo" src="TCIRA_Final.svg" alt="TCIRA Lab Logo">
-      <h1 class="lab-title">
-        <span>TCIRA</span> &mdash; The Center for Innovation and Research in AI Lab
-      </h1>
-      <p class="lab-subtitle">
-        We are a group of researchers dedicated to advancing Artificial Intelligence, Machine Learning, Natural Language Processing, and intelligent systems.
-      </p>
-    </div>
-  </div>
-
-  <!-- News Section -->
-  <div id="news" class="section scrollspy bg-subtle">
-    <div class="container">
-      <h2 class="section-title">News</h2>
-      <ul class="news-list">
-        <li class="news-item">
-          <span class="news-date">[Date]</span>
-          <span class="news-text">News item placeholder &mdash; updates and announcements will be added here.</span>
-        </li>
-        <li class="news-item">
-          <span class="news-date">[Date]</span>
-          <span class="news-text">News item placeholder &mdash; recent lab milestones will be added here.</span>
-        </li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Publications Section -->
-  <div id="publications" class="section scrollspy">
-    <div class="container">
-      <h2 class="section-title">Publications</h2>
-
-      <h3 class="pub-category">Journal Papers</h3>
-      <div class="pub-item">
-        <p class="pub-title">Dummy Paper Title 1: Advancing Multimodal Representation Learning for Low-Resource Domains</p>
-        <p class="pub-authors">Author 1, Author 2, Author 3</p>
-        <p class="pub-venue">Journal Venue Placeholder, 2026</p>
-        <div class="pub-links">
-          <a href="#"><i class="fas fa-file-pdf"></i> Paper</a>
-          <a href="#"><i class="fab fa-github"></i> Code</a>
-          <a href="#"><i class="fas fa-quote-right"></i> BibTeX</a>
-        </div>
-      </div>
-
-      <div class="pub-item">
-        <p class="pub-title">Dummy Paper Title 2: Efficient Transformer Architectures for Real-World AI Applications</p>
-        <p class="pub-authors">Author 1, Author 2</p>
-        <p class="pub-venue">Journal Venue Placeholder, 2026</p>
-        <div class="pub-links">
-          <a href="#"><i class="fas fa-file-pdf"></i> Paper</a>
-          <a href="#"><i class="fab fa-github"></i> Code</a>
-          <a href="#"><i class="fas fa-quote-right"></i> BibTeX</a>
-        </div>
-      </div>
-
-      <h3 class="pub-category">Conference Papers</h3>
-      <div class="pub-item">
-        <p class="pub-title">Dummy Paper Title 3: Towards Robust and Interpretable Reasoning in Large Language Models</p>
-        <p class="pub-authors">Author 1, Author 2, Author 3, Author 4</p>
-        <p class="pub-venue">Conference Venue Placeholder, 2026</p>
-        <div class="pub-links">
-          <a href="#"><i class="fas fa-file-pdf"></i> Paper</a>
-          <a href="#"><i class="fab fa-github"></i> Code</a>
-          <a href="#"><i class="fas fa-database"></i> Dataset</a>
-          <a href="#"><i class="fas fa-quote-right"></i> BibTeX</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Ongoing Projects Section -->
-  <div id="research" class="section scrollspy bg-subtle">
-    <div class="container">
-      <h2 class="section-title">Ongoing Projects</h2>
-      <div class="row">
-        <div class="col s12 m6">
-          <div class="project-card">
-            <h5>Project Title Placeholder 1</h5>
-            <p>
-              Project description placeholder. Details about this ongoing research initiative will be added here.
-            </p>
-            <a href="#" class="project-link">Learn more &rarr;</a>
+      <!-- Navbar -->
+      <header class="sticky top-0 z-40 tcira-nav">
+        <div class="navbar max-w-6xl mx-auto px-4 sm:px-6 h-[70px]">
+          <div class="navbar-start">
+            <label for="mobile-drawer" aria-label="open sidebar" class="btn btn-ghost btn-square lg:hidden text-slate-200 mr-2">
+              <i class="fas fa-bars text-lg"></i>
+            </label>
+            <a href="#home" class="flex items-center gap-3 text-white font-display font-bold text-lg tracking-tight">
+              <img src="TCIRA_Final.svg" alt="TCIRA Lab Logo" class="h-[46px] w-auto">
+              <span>TCIRA Lab</span>
+            </a>
           </div>
-        </div>
-        <div class="col s12 m6">
-          <div class="project-card">
-            <h5>Project Title Placeholder 2</h5>
-            <p>
-              Project description placeholder. Details about this ongoing research initiative will be added here.
-            </p>
-            <a href="#" class="project-link">Learn more &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Meet the Team Section -->
-  <div id="team" class="section scrollspy">
-    <div class="container">
-      <h2 class="section-title">Meet the Team</h2>
-      <div class="row">
-
-        <!-- Rafi Ahamed -->
-        <div class="col s12 m6 l3">
-          <div class="team-card">
-            <img src="rafi.jpg" alt="Rafi Ahamed" class="team-img">
-            <div class="team-name">Rafi Ahamed</div>
-            <div class="team-affiliation">Dept. of CSE<br>East West University</div>
-            <div class="team-links">
-              <a href="#" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-              <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
-              <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-              <a href="mailto:tcira.official@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Md. Abir Rahman -->
-        <div class="col s12 m6 l3">
-          <div class="team-card">
-            <img src="abir.jpg" alt="Md. Abir Rahman" class="team-img">
-            <div class="team-name">Md. Abir Rahman</div>
-            <div class="team-affiliation">Dept. of CSE<br>East West University</div>
-            <div class="team-links">
-              <a href="#" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-              <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
-              <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-              <a href="mailto:tcira.official@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tasnia Tarannum Roza -->
-        <div class="col s12 m6 l3">
-          <div class="team-card">
-            <img src="roza.jpg" alt="Tasnia Tarannum Roza" class="team-img">
-            <div class="team-name">Tasnia Tarannum Roza</div>
-            <div class="team-affiliation">Dept. of CSE<br>East West University</div>
-            <div class="team-links">
-              <a href="#" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-              <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
-              <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-              <a href="mailto:tcira.official@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Munaia Jannat Easha -->
-        <div class="col s12 m6 l3">
-          <div class="team-card">
-            <img src="easha.jpg" alt="Munaia Jannat Easha" class="team-img">
-            <div class="team-name">Munaia Jannat Easha</div>
-            <div class="team-affiliation">Dept. of CSE<br>East West University</div>
-            <div class="team-links">
-              <a href="#" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-              <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
-              <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-              <a href="mailto:tcira.official@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer / Contact Section -->
-  <footer class="page-footer">
-    <div id="contact" class="section scrollspy" style="padding-top: 10px; padding-bottom: 30px;">
-      <div class="container">
-        <div class="row">
-          <div class="col l6 s12">
-            <h5>TCIRA Lab</h5>
-            <p class="grey-text text-lighten-2">
-              The Center for Innovation and Research in AI<br>
-              Department of Computer Science and Engineering, East West University
-            </p>
-            <p class="grey-text text-lighten-1">
-              Email: <a href="mailto:tcira.official@gmail.com">tcira.official@gmail.com</a>
-            </p>
-          </div>
-          <div class="col l4 offset-l2 s12">
-            <h5>Links</h5>
-            <ul>
-              <li><a href="#">GitHub</a></li>
-              <li><a href="#">Google Scholar</a></li>
-              <li><a href="#">LinkedIn</a></li>
+          <div class="navbar-end hidden lg:flex">
+            <ul class="menu menu-horizontal px-1 gap-1">
+              <li><a href="#home" class="nav-link rounded-lg font-medium text-sm">Home</a></li>
+              <li><a href="#news" class="nav-link rounded-lg font-medium text-sm">News</a></li>
+              <li><a href="#publications" class="nav-link rounded-lg font-medium text-sm">Publications</a></li>
+              <li><a href="#research" class="nav-link rounded-lg font-medium text-sm">Ongoing Projects</a></li>
+              <li><a href="#team" class="nav-link rounded-lg font-medium text-sm">Team</a></li>
+              <li><a href="#contact" class="nav-link rounded-lg font-medium text-sm">Contact</a></li>
             </ul>
           </div>
         </div>
-      </div>
-    </div>
-    <div class="footer-copyright">
-      <div class="container center">
-        &copy; 2026 TCIRA [The Center for Innovation and Research in AI] Lab. All rights reserved.
-      </div>
-    </div>
-  </footer>
+      </header>
 
-  <!-- Materialize JS & Custom JS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-  <script src="js/main.js"></script>
+      <!-- Home / Hero Section -->
+      <section id="home" class="tcira-hero py-16 sm:py-20 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto text-center">
+          <img src="TCIRA_Final.svg" alt="TCIRA Lab Logo" class="hero-logo mx-auto mb-6 animate-fade-up">
+          <h1 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight leading-snug mb-4 animate-fade-up">
+            TCIRA &mdash; The Center for Innovation and Research in AI Lab
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed animate-fade-up-delay">
+            We are a group of researchers dedicated to advancing Artificial Intelligence, Machine Learning, Natural Language Processing, and intelligent systems.
+          </p>
+        </div>
+      </section>
+
+      <!-- News Section -->
+      <section id="news" class="py-16 px-4 sm:px-6 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 pb-3 mb-8 border-b-2 border-slate-200">
+            News
+          </h2>
+          <div class="divide-y divide-slate-200 bg-white border border-slate-200 rounded-xl shadow-sm">
+            <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-5 hover:bg-slate-50/70 transition-colors">
+              <span class="badge badge-info badge-outline font-mono-code text-xs font-semibold shrink-0">[Date]</span>
+              <p class="text-slate-700 text-sm sm:text-base">News item placeholder &mdash; updates and announcements will be added here.</p>
+            </div>
+            <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-5 hover:bg-slate-50/70 transition-colors">
+              <span class="badge badge-info badge-outline font-mono-code text-xs font-semibold shrink-0">[Date]</span>
+              <p class="text-slate-700 text-sm sm:text-base">News item placeholder &mdash; recent lab milestones will be added here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Publications Section -->
+      <section id="publications" class="py-16 px-4 sm:px-6 bg-white">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 pb-3 mb-8 border-b-2 border-slate-200">
+            Publications
+          </h2>
+
+          <h3 class="font-display text-lg font-bold text-slate-800 mb-4">Journal Papers</h3>
+          <div class="space-y-4 mb-10">
+            <div class="card bg-white border border-slate-200 chakra-card">
+              <div class="card-body p-5">
+                <h4 class="font-display font-semibold text-slate-900 text-base sm:text-lg">
+                  Dummy Paper Title 1: Advancing Multimodal Representation Learning for Low-Resource Domains
+                </h4>
+                <p class="text-slate-600 text-sm">Author 1, Author 2, Author 3</p>
+                <p class="text-slate-500 text-sm italic">Journal Venue Placeholder, 2026</p>
+                <div class="flex flex-wrap gap-2 mt-2">
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-file-pdf"></i> Paper</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fab fa-github"></i> Code</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-quote-right"></i> BibTeX</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card bg-white border border-slate-200 chakra-card">
+              <div class="card-body p-5">
+                <h4 class="font-display font-semibold text-slate-900 text-base sm:text-lg">
+                  Dummy Paper Title 2: Efficient Transformer Architectures for Real-World AI Applications
+                </h4>
+                <p class="text-slate-600 text-sm">Author 1, Author 2</p>
+                <p class="text-slate-500 text-sm italic">Journal Venue Placeholder, 2026</p>
+                <div class="flex flex-wrap gap-2 mt-2">
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-file-pdf"></i> Paper</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fab fa-github"></i> Code</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-quote-right"></i> BibTeX</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="font-display text-lg font-bold text-slate-800 mb-4">Conference Papers</h3>
+          <div class="space-y-4">
+            <div class="card bg-white border border-slate-200 chakra-card">
+              <div class="card-body p-5">
+                <h4 class="font-display font-semibold text-slate-900 text-base sm:text-lg">
+                  Dummy Paper Title 3: Towards Robust and Interpretable Reasoning in Large Language Models
+                </h4>
+                <p class="text-slate-600 text-sm">Author 1, Author 2, Author 3, Author 4</p>
+                <p class="text-slate-500 text-sm italic">Conference Venue Placeholder, 2026</p>
+                <div class="flex flex-wrap gap-2 mt-2">
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-file-pdf"></i> Paper</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fab fa-github"></i> Code</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-database"></i> Dataset</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-quote-right"></i> BibTeX</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ongoing Projects Section -->
+      <section id="research" class="py-16 px-4 sm:px-6 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 pb-3 mb-8 border-b-2 border-slate-200">
+            Ongoing Projects
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="card bg-white border border-slate-200 chakra-card">
+              <div class="card-body p-6">
+                <h3 class="card-title font-display text-lg text-slate-900">Project Title Placeholder 1</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                  Project description placeholder. Details about this ongoing research initiative will be added here.
+                </p>
+                <div class="card-actions mt-3">
+                  <a href="#" class="link link-primary text-sm font-semibold no-underline hover:underline">Learn more &rarr;</a>
+                </div>
+              </div>
+            </div>
+            <div class="card bg-white border border-slate-200 chakra-card">
+              <div class="card-body p-6">
+                <h3 class="card-title font-display text-lg text-slate-900">Project Title Placeholder 2</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                  Project description placeholder. Details about this ongoing research initiative will be added here.
+                </p>
+                <div class="card-actions mt-3">
+                  <a href="#" class="link link-primary text-sm font-semibold no-underline hover:underline">Learn more &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meet the Team Section -->
+      <section id="team" class="py-16 px-4 sm:px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 pb-3 mb-8 border-b-2 border-slate-200">
+            Meet the Team
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- Rafi Ahamed -->
+            <div class="card bg-white border border-slate-200 chakra-card">
+              <div class="card-body items-center text-center p-6">
+                <img src="rafi.jpg" alt="Rafi Ahamed" class="team-avatar mb-3">
+                <h3 class="font-display font-semibold text-slate-900 text-lg">Rafi Ahamed</h3>
+                <p class="text-slate-500 text-xs leading-relaxed mb-3">
+                  Dept. of CSE<br>East West University
+                </p>
+                <div class="flex gap-2">
+                  <a href="#" title="Google Scholar" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="ai ai-google-scholar"></i></a>
+                  <a href="#" title="GitHub" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="fab fa-github"></i></a>
+                  <a href="#" title="LinkedIn" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="fab fa-linkedin"></i></a>
+                  <a href="mailto:tcira.official@gmail.com" title="Email" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="fas fa-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Md. Abir Rahman -->
+            <div class="card bg-white border border-slate-200 chakra-card">
+              <div class="card-body items-center text-center p-6">
+                <img src="abir.jpg" alt="Md. Abir Rahman" class="team-avatar mb-3">
+                <h3 class="font-display font-semibold text-slate-900 text-lg">Md. Abir Rahman</h3>
+                <p class="text-slate-500 text-xs leading-relaxed mb-3">
+                  Dept. of CSE<br>East West University
+                </p>
+                <div class="flex gap-2">
+                  <a href="#" title="Google Scholar" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="ai ai-google-scholar"></i></a>
+                  <a href="#" title="GitHub" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="fab fa-github"></i></a>
+                  <a href="#" title="LinkedIn" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="fab fa-linkedin"></i></a>
+                  <a href="mailto:tcira.official@gmail.com" title="Email" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="fas fa-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tasnia Tarannum Roza -->
+            <div class="card bg-white border border-slate-200 chakra-card">
+              <div class="card-body items-center text-center p-6">
+                <img src="roza.jpg" alt="Tasnia Tarannum Roza" class="team-avatar mb-3">
+                <h3 class="font-display font-semibold text-slate-900 text-lg">Tasnia Tarannum Roza</h3>
+                <p class="text-slate-500 text-xs leading-relaxed mb-3">
+                  Dept. of CSE<br>East West University
+                </p>
+                <div class="flex gap-2">
+                  <a href="#" title="Google Scholar" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="ai ai-google-scholar"></i></a>
+                  <a href="#" title="GitHub" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="fab fa-github"></i></a>
+                  <a href="#" title="LinkedIn" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="fab fa-linkedin"></i></a>
+                  <a href="mailto:tcira.official@gmail.com" title="Email" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="fas fa-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Munaia Jannat Easha -->
+            <div class="card bg-white border border-slate-200 chakra-card">
+              <div class="card-body items-center text-center p-6">
+                <img src="easha.jpg" alt="Munaia Jannat Easha" class="team-avatar mb-3">
+                <h3 class="font-display font-semibold text-slate-900 text-lg">Munaia Jannat Easha</h3>
+                <p class="text-slate-500 text-xs leading-relaxed mb-3">
+                  Dept. of CSE<br>East West University
+                </p>
+                <div class="flex gap-2">
+                  <a href="#" title="Google Scholar" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="ai ai-google-scholar"></i></a>
+                  <a href="#" title="GitHub" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="fab fa-github"></i></a>
+                  <a href="#" title="LinkedIn" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="fab fa-linkedin"></i></a>
+                  <a href="mailto:tcira.official@gmail.com" title="Email" class="btn btn-sm btn-square btn-ghost border border-slate-200 text-slate-600 hover:bg-sky-600 hover:text-white hover:border-sky-600"><i class="fas fa-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer / Contact Section -->
+      <footer id="contact" class="bg-slate-950 text-slate-300 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h5 class="font-display font-bold text-white text-lg mb-2">TCIRA Lab</h5>
+            <p class="text-slate-400 text-sm leading-relaxed mb-3">
+              The Center for Innovation and Research in AI<br>
+              Department of Computer Science and Engineering, East West University
+            </p>
+            <p class="text-sm">
+              Email: <a href="mailto:tcira.official@gmail.com" class="text-sky-400 hover:underline">tcira.official@gmail.com</a>
+            </p>
+          </div>
+          <div class="md:text-right">
+            <h5 class="font-display font-bold text-white text-lg mb-2">Links</h5>
+            <ul class="space-y-1 text-sm">
+              <li><a href="#" class="text-sky-400 hover:underline">GitHub</a></li>
+              <li><a href="#" class="text-sky-400 hover:underline">Google Scholar</a></li>
+              <li><a href="#" class="text-sky-400 hover:underline">LinkedIn</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="bg-black/40 py-4 text-center text-xs text-slate-500 border-t border-slate-900">
+          &copy; 2026 TCIRA [The Center for Innovation and Research in AI] Lab. All rights reserved.
+        </div>
+      </footer>
+
+    </div>
+
+    <!-- Mobile Drawer Sidebar -->
+    <div class="drawer-side z-50">
+      <label for="mobile-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
+      <div class="w-64 min-h-full bg-white flex flex-col">
+        <div class="bg-slate-900 p-6 flex items-center justify-center">
+          <img src="TCIRA_Final.svg" alt="TCIRA Lab Logo" class="h-[108px] w-auto">
+        </div>
+        <ul class="menu p-4 gap-1 text-slate-800 font-medium">
+          <li><a href="#home" onclick="document.getElementById('mobile-drawer').checked=false">Home</a></li>
+          <li><a href="#news" onclick="document.getElementById('mobile-drawer').checked=false">News</a></li>
+          <li><a href="#publications" onclick="document.getElementById('mobile-drawer').checked=false">Publications</a></li>
+          <li><a href="#research" onclick="document.getElementById('mobile-drawer').checked=false">Ongoing Projects</a></li>
+          <li><a href="#team" onclick="document.getElementById('mobile-drawer').checked=false">Team</a></li>
+          <li><a href="#contact" onclick="document.getElementById('mobile-drawer').checked=false">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
