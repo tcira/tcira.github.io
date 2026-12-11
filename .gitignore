@@ -1,0 +1,21 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules/
+/*.pem
+
+# daisyUI / Tailwind
+/.css/*.css
+/js/*.js
+
+# site settings
+/config.json
+
+# Local overrides
+/settings.local.json
+
+# Public
+/public
+
+# TCIRA Lab specific
+/resources.txt
