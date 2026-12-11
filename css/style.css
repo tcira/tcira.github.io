@@ -1,20 +1,34 @@
-/* TCIRA Lab — daisyUI + Chakra-inspired Academic Research Stylesheet */
+/* TCIRA Lab — Refined Editorial + Terminal Design System */
+
+:root {
+  --color-primary: #3B82F6;
+  --color-secondary: #8B5CF6;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F9FAFB;
+  --color-text: #111827;
+  --color-text-muted: #4B5563;
+  --color-border: #E5E7EB;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
 
 html {
   scroll-behavior: smooth;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-surface);
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, .font-display {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+h1, h2, h3, .font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
 }
 
 .font-mono-code {
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Subtle Chakra-style entrance animations */
+/* Entrance & Scroll Reveal Animations */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -27,36 +41,48 @@ h1, h2, h3, h4, h5, .font-display {
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-fade-up-delay {
-  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Navbar */
 .tcira-nav {
-  background: rgba(15, 23, 42, 0.94);
+  background: rgba(17, 24, 39, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .tcira-nav a.nav-link {
-  color: #e2e8f0;
+  color: #E5E7EB;
   transition: color 0.18s ease, background-color 0.18s ease;
 }
 
 .tcira-nav a.nav-link:hover,
 .tcira-nav a.nav-link.active {
-  color: #38bdf8;
-  background-color: rgba(56, 189, 248, 0.1);
+  color: #60A5FA;
+  background-color: rgba(59, 130, 246, 0.1);
 }
 
 /* Hero */
 .tcira-hero {
-  background-color: #0f172a;
-  border-bottom: 1px solid #1e293b;
+  background-color: #111827;
+  border-bottom: 1px solid #1F2937;
 }
 
 .hero-logo {
@@ -65,59 +91,28 @@ h1, h2, h3, h4, h5, .font-display {
   height: auto;
 }
 
-/* Chakra-style card hover */
-.chakra-card {
+/* Refined Card */
+.refined-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
               box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
               border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.chakra-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
-  border-color: #93c5fd;
+.refined-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px rgba(17, 24, 39, 0.1);
+  border-color: #93C5FD;
 }
 
-/* Team portrait — perfect circle */
-.team-avatar {
-  width: 132px;
-  height: 132px;
-  min-width: 132px;
-  min-height: 132px;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  object-position: center top;
-  border-radius: 50%;
-  display: block;
-  border: 2px solid #334155;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.terminal-card:hover .team-avatar {
-  border-color: #38bdf8;
-  transform: scale(1.03);
-}
-
-/* Scroll-triggered reveal animations */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Terminal console style team card */
+/* Terminal Console Team Card */
 .terminal-card {
-  background-color: #0b1120;
-  border: 1px solid #1e293b;
-  border-radius: 10px;
+  background-color: #0B1120;
+  border: 1px solid #1E293B;
+  border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 10px 25px -8px rgba(17, 24, 39, 0.35);
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
               box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
               border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -125,13 +120,13 @@ h1, h2, h3, h4, h5, .font-display {
 
 .terminal-card:hover {
   transform: translateY(-4px);
-  border-color: #38bdf8;
-  box-shadow: 0 16px 32px -10px rgba(2, 132, 199, 0.28);
+  border-color: var(--color-primary);
+  box-shadow: 0 16px 32px -10px rgba(59, 130, 246, 0.25);
 }
 
 .terminal-bar {
   background-color: #111827;
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid #1E293B;
   padding: 9px 14px;
   display: flex;
   align-items: center;
@@ -151,12 +146,32 @@ h1, h2, h3, h4, h5, .font-display {
   display: inline-block;
 }
 
-.terminal-dot.red { background-color: #ef4444; }
-.terminal-dot.yellow { background-color: #f59e0b; }
-.terminal-dot.green { background-color: #22c55e; }
+.terminal-dot.red { background-color: #EF4444; }
+.terminal-dot.yellow { background-color: #F59E0B; }
+.terminal-dot.green { background-color: #16A34A; }
 
 .terminal-title {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: #9CA3AF;
+}
+
+/* Team portrait — perfect circle */
+.team-avatar {
+  width: 132px;
+  height: 132px;
+  min-width: 132px;
+  min-height: 132px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  display: block;
+  border: 2px solid #334155;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.terminal-card:hover .team-avatar {
+  border-color: var(--color-primary);
+  transform: scale(1.03);
 }
