@@ -7,7 +7,7 @@ authors:
 type: preprint
 venue: "ResearchGate Pre-print"
 year: 2026
-status: "Accepted / Published"
+status: "[FILL]"
 doi: "10.13140/RG.2.2.21559.07845"
 pdf: "[FILL]"
 code: "[FILL]"
