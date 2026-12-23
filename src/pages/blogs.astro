@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import EntryList from '../components/EntryList.astro';
+import Filter from '../components/Filter.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { newestFirst, readingTime } from '../lib/content';
+
+const blogs = (await getCollection('blogs', ({ data }) => !data.draft)).sort(newestFirst);
+const tags = [...new Set(blogs.flatMap((b) => b.data.tags))].sort();
+const rows = blogs.map((b) => ({ ...b.data, href: `/blogs/${b.slug}`, meta: `${b.data.author}, ${readingTime(b.body || b.data.summary)} min read` }));
+---
+<BaseLayout title="Blogs" description="Personal writing from TCIRA members on current AI, future directions and research notes.">
+  <PageHead title="Blogs" intro="Personal writing on current AI, future AI directions and research notes. Views expressed are each author’s own." rings={['ticks', 'net']} />
+  <div class="wrap page">
+    {tags.length > 0 && <Filter label="Show blogs by tag" options={tags.map((t): [string, string] => [t, t])} />}
+    {rows.length > 0 ? <EntryList rows={rows} /> : (
+      <div class="empty">
+        <h2>No blogs yet</h2>
+        <p class="lead">Posts by lab members will appear here. Until then, our papers show what we are working on.</p>
+        <a class="btn" href="/publications">Read our papers <Arrow /></a>
+      </div>
+    )}
+  </div>
+</BaseLayout>
+<style>.page { padding-block: clamp(48px, 7vw, 100px) var(--band); }</style>

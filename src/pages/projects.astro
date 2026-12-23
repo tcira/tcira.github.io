@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../lib/content';
+
+const all = (await getCollection('projects', ({ data }) => !data.draft))
+  .sort((a, b) => new Date(b.data.start).getTime() - new Date(a.data.start).getTime());
+const groups = [
+  { title: 'Ongoing', items: all.filter((p) => p.data.status === 'ongoing') },
+  { title: 'Completed', items: all.filter((p) => p.data.status === 'completed') },
+].filter((g) => g.items.length);
+---
+<BaseLayout title="Projects" description="Research projects at TCIRA, The Center for Innovation and Research in AI.">
+  <PageHead title="Projects" intro="The questions we are working on, and the ones we have finished." rings={['net', 'squares']} />
+  <div class="wrap page">
+    {all.length === 0 && <p class="lead">No projects yet.</p>}
+    {groups.map((g) => (
+      <section>
+        <h2>{g.title}</h2>
+        {g.items.map(({ slug, data }) => (
+          <a class="project rise" href={`/projects/${slug}`}>
+            <h3>{data.title}</h3>
+            <div>
+              <p class="lead">{data.question}</p>
+              <p class="facts"><span>{data.area}</span><span>Started {formatDate(data.start, 'month')}</span>{data.members.length > 0 && <span>{data.members.join(', ')}</span>}</p>
+              <span class="arrow"><span>See the project</span><Arrow /></span>
+            </div>
+          </a>
+        ))}
+      </section>
+    ))}
+    <section class="split idea">
+      <h2>Have a question of your own?</h2>
+      <div>
+        <p class="lead">Send a one-page note: the question, why it matters, data you have or need, the help you want, and your weekly time.</p>
+        <a class="btn" href="/collaborations">Propose a project <Arrow /></a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { padding-block: clamp(48px, 7vw, 100px) var(--band); }
+  section + section { margin-top: var(--band); }
+  section > h2 { margin-bottom: 32px; }
+  .project { display: grid; gap: 20px clamp(28px, 5vw, 88px); padding: clamp(28px, 4vw, 56px) 0; border-block: 1px solid var(--line); text-decoration: none; }
+  .project + .project { border-top: 0; }
+  .project h3 { font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: 1.08; letter-spacing: -.02em; transition: color .3s; }
+  .project:hover h3 { color: var(--accent); }
+  .project:hover .arrow :global(svg) { transform: translateX(5px); }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 22px 0 12px; font: 540 .95rem/1.5 var(--font-heading); color: var(--muted); }
+  .idea .btn { margin-top: 28px; }
+  @media (min-width: 900px) { .project { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+</style>

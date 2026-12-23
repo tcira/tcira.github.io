@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Arrow from '../../components/Arrow.astro';
+import PageHead from '../../components/PageHead.astro';
+import { formatDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+interface Props { entry: CollectionEntry<'projects'> }
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const linkName = (url: string) => (url.includes('github.com') ? 'View the code on GitHub' : url.replace(/^https?:\/\/(www\.)?/, ''));
+const facts = [
+  ['Research area', data.area],
+  ['Status', data.status === 'ongoing' ? 'Ongoing' : 'Completed'],
+  ['Started', formatDate(data.start, 'month')],
+  ...(data.members.length ? [['Members', data.members.join(', ')]] : []),
+];
+---
+<BaseLayout title={data.title} description={data.question}>
+  <PageHead title={data.title} rings={['net', 'squares']} />
+  <article class="wrap split page">
+    <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <div>
+      <p class="question">{data.question}</p>
+      {entry.body?.trim() && <div class="prose"><Content /></div>}
+      {data.links.length > 0 && <p class="links">{data.links.map((l) => <a class="btn" href={l} target="_blank" rel="noopener">{linkName(l)} <Arrow out /></a>)}</p>}
+      <a class="arrow" href="/projects"><span>All projects</span></a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .page { padding-block: clamp(48px, 7vw, 100px) var(--band); }
+  dl > div { padding: 16px 0; border-top: 1px solid var(--line); }
+  dt { font-size: .92rem; color: var(--muted); }
+  dd { font: 580 1.15rem/1.4 var(--font-heading); }
+  .question { font: 560 clamp(1.5rem, 2.8vw, 2.4rem)/1.22 var(--font-heading); font-stretch: 108%; letter-spacing: -.018em; margin-bottom: 36px; text-wrap: pretty; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin: 36px 0 20px; }
+</style>

@@ -1,0 +1,188 @@
+---
+import '@fontsource-variable/noto-sans-bengali';
+// Each area is shown by a small working picture of the idea, not an icon.
+const words = [
+  { bn: 'আমরা', en: 'we' },
+  { bn: 'বাংলায়', en: 'in Bangla' },
+  { bn: 'গবেষণা', en: 'research' },
+  { bn: 'করি', en: 'do' },
+];
+const seeds = [[-26, -8], [2, -20], [27, -6], [-14, 14], [13, 12], [0, 36], [-30, 14], [30, 17], [-9, 33], [13, 33]];
+---
+<div class="areas">
+  <article class="area rise">
+    <div class="fig cv" role="img" aria-label="A strawberry is found with a box, then outlined exactly.">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <path class="stem" d="M-10 62C70 20 150 34 178 92M172 70C230 10 330 20 420 74M330 34c-4 40-4 60-8 78" />
+        <path class="leaf" d="M-6 58c30-54 92-60 128-34-20 40-78 60-128 34ZM262 26c30-42 92-44 124-14-26 34-82 44-124 14Z" />
+        <g transform="translate(322 158) scale(.72)">
+          <path class="berry far" d="M0-52C38-62 66-34 60 2 54 40 22 74 0 82-22 74-54 40-60 2-66-34-38-62 0-52Z" />
+          <path class="cap" d="M0-50c-12-16-34-18-50-8 10 6 14 12 16 22 10-6 18-6 24-2 2 8 6 14 10 18 4-4 8-10 10-18 6-4 14-4 24 2 2-10 6-16 16-22-16-10-38-8-50 8Z" />
+        </g>
+        <g transform="translate(180 196) scale(1.42)">
+          <path class="berry" d="M0-52C38-62 66-34 60 2 54 40 22 74 0 82-22 74-54 40-60 2-66-34-38-62 0-52Z" />
+          <path class="shade" d="M34-54C60-44 64-18 60 2 54 40 22 74 0 82c-6-2-12-6-18-11C20 60 46 12 34-54Z" />
+          {seeds.map(([x, y]) => <ellipse class="seed" cx={x} cy={y} rx="2.4" ry="3.8" />)}
+          <path class="cap" d="M0-50c-12-16-34-18-50-8 10 6 14 12 16 22 10-6 18-6 24-2 2 8 6 14 10 18 4-4 8-10 10-18 6-4 14-4 24 2 2-10 6-16 16-22-16-10-38-8-50 8Z" />
+          <path class="mask" pathLength="1" d="M0-52C38-62 66-34 60 2 54 40 22 74 0 82-22 74-54 40-60 2-66-34-38-62 0-52Z" />
+        </g>
+        <path class="box" pathLength="1" d="M84 104h192v218H84Z" />
+        <circle class="prompt" cx="180" cy="204" r="8" />
+      </svg>
+    </div>
+    <h3>Computer Vision</h3>
+    <p>Leaf disease, retinal scans and fruit in the field. The picture follows our strawberry paper: <a href="/publications#detect-then-prompt-strawberry-segmentation">detect, then prompt</a>.</p>
+  </article>
+
+  <article class="area rise">
+    <div class="fig nlp" data-pagefind-ignore>
+      <svg viewBox="0 0 400 190" aria-hidden="true"><g class="arcs"></g></svg>
+      <div class="words" role="group" aria-label="A Bangla sentence meaning: we do research in Bangla">
+        {words.map((w, i) => <button type="button" data-word={i} aria-pressed={i === 2 ? 'true' : 'false'}><span lang="bn">{w.bn}</span><small>{w.en}</small></button>)}
+      </div>
+    </div>
+    <h3>Natural Language Processing</h3>
+    <p>A growing interest in language technology for Bangla. Pick a word to see how attention can link it to the others (example weights).</p>
+  </article>
+
+  <article class="area rise">
+    <div class="fig ssm" role="img" aria-label="Input pulses arrive one at a time, and a smooth line carries the memory of them forward.">
+      <canvas></canvas>
+    </div>
+    <h3>State Space Models</h3>
+    <p>Models that read a sequence one step at a time and carry a running memory. Each pulse is an input, and the line is what the model remembers.</p>
+  </article>
+</div>
+
+<style>
+  .areas { display: grid; gap: clamp(40px, 5vw, 56px) 24px; }
+  .area > p { color: var(--muted); max-width: 44ch; }
+  .area p a { color: var(--accent); }
+  h3 { margin: 24px 0 8px; }
+  .fig { position: relative; aspect-ratio: 400 / 340; overflow: hidden; border-radius: 6px; color: #12263F; }
+  .fig svg, .fig canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cv { background: var(--peach); }
+  .nlp { background: var(--pink); }
+  .ssm { background: var(--navy); }
+  :global([data-theme='dark']) .ssm { background: #1B3354; }
+
+  .stem { fill: none; stroke: #2F6B45; stroke-width: 6; stroke-linecap: round; }
+  .leaf { fill: #3C8255; }
+  .cap { fill: #2F6B45; }
+  .berry { fill: #D8232F; }
+  .far { fill: #E8555A; }
+  .shade { fill: #B80000; opacity: .55; }
+  .seed { fill: #FFD9A0; }
+  .mask { fill: #fff; fill-opacity: .34; stroke: #fff; stroke-width: 3.4; stroke-dasharray: 1; }
+  .box { fill: none; stroke: #12263F; stroke-width: 4; stroke-dasharray: 1; }
+  .prompt { fill: #fff; stroke: #12263F; stroke-width: 4; transform-origin: 180px 204px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .box { animation: box 6.5s ease-in-out infinite; }
+    .prompt { animation: prompt 6.5s var(--ease) infinite; }
+    .mask { animation: mask 6.5s ease-in-out infinite; }
+  }
+  @keyframes box { 0%, 4% { stroke-dashoffset: 1; } 26%, 90% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes prompt { 0%, 27% { transform: scale(0); } 33%, 90% { transform: scale(1); opacity: 1; } 97%, 100% { opacity: 0; } }
+  @keyframes mask { 0%, 36% { stroke-dashoffset: 1; fill-opacity: 0; } 58% { stroke-dashoffset: 0; fill-opacity: 0; } 66%, 90% { stroke-dashoffset: 0; fill-opacity: .34; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+  .nlp svg { height: 56%; }
+  .words { position: absolute; inset: 56% 4% auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2%; }
+  .words button { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 76px; border: 0; border-radius: 6px; background: rgb(255 255 255 / .5); cursor: pointer; transition: background-color .3s, color .3s; }
+  .words button:hover { background: #fff; }
+  .words button[aria-pressed='true'] { background: #12263F; color: #fff; }
+  .words span { font: 600 clamp(1rem, 1.5vw, 1.25rem)/1.5 'Noto Sans Bengali Variable', sans-serif; }
+  .words small { font: 500 .8rem/1.2 var(--font-heading); }
+  .arcs :global(path) { fill: none; stroke: #12263F; stroke-linecap: round; transition: stroke-width .5s var(--ease), opacity .5s; }
+
+  @media (min-width: 640px) and (max-width: 999px) { .area { display: grid; grid-template: auto 1fr / 1fr 1fr; column-gap: 32px; } .fig { grid-row: span 2; } h3 { margin-top: 0; align-self: end; } }
+  @media (min-width: 1000px) { .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const whileVisible = (el: Element, change: (on: boolean) => void) =>
+    new IntersectionObserver(([e]) => change(e.isIntersecting)).observe(el);
+
+  // Attention: arcs from the chosen word to the others, thicker for a larger weight
+  const nlp = document.querySelector<HTMLElement>('.nlp')!;
+  const arcs = nlp.querySelector('.arcs')!;
+  const buttons = [...nlp.querySelectorAll<HTMLButtonElement>('button')];
+  const weights = [[0, .15, .3, .55], [.2, 0, .6, .2], [.2, .45, 0, .35], [.4, .1, .5, 0]];
+  const at = (i: number) => 58 + i * 94.7;
+  const paths: SVGPathElement[][] = weights.map((row, from) => row.map((_, to) => {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const [a, b] = [at(from), at(to)];
+    const top = 188 - Math.abs(b - a) * .92;
+    p.setAttribute('d', `M${a} 186C${a} ${top} ${b} ${top} ${b} 186`);
+    if (from !== to) arcs.append(p);
+    return p;
+  }));
+  let chosen = 2;
+  const pick = (i: number) => {
+    chosen = i;
+    buttons.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+    paths.forEach((row, from) => row.forEach((p, to) => {
+      p.style.strokeWidth = from === i ? String(weights[from][to] * 26) : '0';
+      p.style.opacity = from === i ? '1' : '0';
+    }));
+  };
+  pick(chosen);
+  let timer = 0;
+  let touched = still;
+  buttons.forEach((b, i) => b.addEventListener('click', () => { touched = true; clearInterval(timer); pick(i); }));
+  whileVisible(nlp, (on) => {
+    clearInterval(timer);
+    if (on && !touched) timer = window.setInterval(() => pick((chosen + 1) % 4), 2400);
+  });
+
+  // State space: h[t] = A h[t-1] + B u[t] with a 2-value state, drawn as it runs
+  const canvas = document.querySelector<HTMLCanvasElement>('.ssm canvas')!;
+  const ctx = canvas.getContext('2d')!;
+  const N = 72;
+  let state = [0, 0];
+  let step = 0;
+  const inputs: number[] = [];
+  const outputs: number[] = [];
+  const advance = () => {
+    // a fixed, irregular rhythm of pulses
+    const u = [1, 0, 0, 0, 0, 0, 0, .6, 0, 0, .9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, .75, 0, 0, 0, 0, 0, 0, 0][step++ % 29];
+    state = [.93 * state[0] + .2 * state[1] + .3 * u, -.13 * state[0] + .86 * state[1] + .42 * u];
+    inputs.push(u); outputs.push(state[0]);
+    if (inputs.length > N) { inputs.shift(); outputs.shift(); }
+  };
+  for (let i = 0; i < N; i++) advance();
+  const draw = (part = 0) => {
+    const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio, 2);
+    if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const gap = w / (N - 6);
+    const x = (i: number) => (i - part - 1) * gap;
+    const base = h * .88;
+    inputs.forEach((u, i) => {
+      ctx.fillStyle = u ? '#FFC590' : 'rgb(255 255 255 / .28)';
+      const tall = Math.max(3, u * h * .2);
+      ctx.fillRect(x(i) - gap * .3, base - tall, gap * .6, tall);
+    });
+    const y = (v: number) => h * .52 - v * h * .3;
+    ctx.beginPath();
+    outputs.forEach((v, i) => (i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v))));
+    ctx.strokeStyle = '#FFC3D0'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.stroke();
+    // the newest state, held inside the right edge
+    const k = N - 9, v = outputs[k] + (outputs[k + 1] - outputs[k]) * part;
+    ctx.beginPath(); ctx.arc(x(k + part), y(v), 8, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
+  };
+  new ResizeObserver(() => draw()).observe(canvas);
+  let frame = 0, last = 0, part = 0;
+  const loop = (now: number) => {
+    part += Math.min(now - last, 60) / 95;
+    last = now;
+    while (part >= 1) { part -= 1; advance(); }
+    draw(part);
+    frame = requestAnimationFrame(loop);
+  };
+  if (!still) whileVisible(canvas, (on) => {
+    cancelAnimationFrame(frame);
+    if (on) { last = performance.now(); frame = requestAnimationFrame(loop); }
+  });
+</script>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Filter from '../components/Filter.astro';
+import PageHead from '../components/PageHead.astro';
+import Publication from '../components/Publication.astro';
+import { getCollection, render } from 'astro:content';
+import { PUBLICATION_TYPES } from '../lib/content';
+
+const all = await Promise.all(
+  (await getCollection('publications', ({ data }) => !data.draft)).map(async (entry) => ({ entry, ...(await render(entry)) })),
+);
+const years = [...new Set(all.map((p) => p.entry.data.year))].sort((a, b) => b - a);
+const plural = { journal: 'Journal articles', conference: 'Conference papers', preprint: 'Preprints', report: 'Scientific reports' };
+const types = (Object.keys(PUBLICATION_TYPES) as (keyof typeof PUBLICATION_TYPES)[])
+  .filter((t) => all.some((p) => p.entry.data.type === t))
+  .map((t): [string, string] => [t, plural[t]]);
+---
+<BaseLayout title="Publications" description="Conference papers and preprints from TCIRA, The Center for Innovation and Research in AI.">
+  <PageHead title="Publications" intro="Names in bold are members of the lab." rings={['ticks', 'circuit']} />
+  <div class="wrap page">
+    {all.length === 0 && <p class="lead">No publications yet.</p>}
+    {types.length > 1 && <Filter label="Show publications by type" options={types} />}
+    {years.map((year) => (
+      <section aria-labelledby={`y${year}`} data-filter-section>
+        <h2 id={`y${year}`}>{year}</h2>
+        <div>
+          {all.filter((p) => p.entry.data.year === year).map(({ entry, Content }) => <Publication entry={entry}><Content /></Publication>)}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .page { padding-block: clamp(36px, 5vw, 64px) var(--band); }
+  section { display: grid; gap: 20px clamp(24px, 4vw, 64px); margin-top: clamp(40px, 6vw, 80px); }
+  section[hidden] { display: none; }
+  h2 { font-variant-numeric: tabular-nums; }
+  @media (min-width: 1100px) { section { grid-template-columns: 200px minmax(0, 1fr); } h2 { position: sticky; top: 100px; align-self: start; padding-top: 32px; } }
+</style>

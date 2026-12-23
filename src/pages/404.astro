@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import Horizon from '../components/Horizon.astro';
+---
+<BaseLayout title="Page not found">
+  <div class="cap"></div>
+  <Horizon>
+    <h1>This line isn’t connected</h1>
+    <p class="lead">The page may have moved, or the address may have a typo.</p>
+    <p class="go">
+      <a class="btn" href="/">Go to the home page <Arrow /></a>
+      <button class="btn plain" type="button" data-search-open>Search the site</button>
+    </p>
+  </Horizon>
+</BaseLayout>
+<style>
+  .cap { height: var(--header-h); background: var(--crimson); }
+  .go { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

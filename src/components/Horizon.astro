@@ -1,0 +1,20 @@
+---
+// The lab's horizon illustration with clear sky above it for text.
+interface Props { class?: string; labelledby?: string }
+const { class: extra, labelledby } = Astro.props;
+---
+<section class:list={['horizon', extra]} aria-labelledby={labelledby}>
+  <div class="wrap"><slot /></div>
+  <div class="scene drift"><img src="/images/horizon.webp" alt="" width="1672" height="941" loading="lazy" /></div>
+</section>
+
+<style is:global>
+  .horizon { position: relative; overflow: clip; background: #FEC3CE; color: var(--navy); padding-top: clamp(64px, 9vw, 128px); }
+  .horizon .wrap { position: relative; z-index: 1; }
+  .horizon .scene { aspect-ratio: 1672 / 746; min-height: 340px; width: 100%; margin-top: clamp(-72px, -4vw, 0px); overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 3%); mask: linear-gradient(transparent, #000 3%); }
+  .horizon .scene img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 100%; transform-origin: 50% 100%; }
+  .horizon h1, .horizon h2 { font-size: clamp(2.4rem, 6vw, 5.4rem); max-width: 13ch; }
+  .horizon .lead { max-width: 40ch; margin: 1em 0 1.4em; }
+  .horizon .btn { --btn: var(--navy); --btn-hover: var(--crimson) !important; --btn-hover-text: #fff !important; }
+  .horizon .btn.plain { --btn: #fff; --btn-text: var(--navy); }
+</style>
