@@ -1,92 +1,39 @@
-# TCIRA Website
+# TCIRA — The Center for Innovation and Research in AI
 
-The Center for Innovation and Research in AI (TCIRA) — https://tcira.github.io/
+**TCIRA** is a research lab focused on artificial intelligence and its application to problems that matter. We work on computer vision, natural language processing, state space models, and machine learning, with an emphasis on research that is rigorous, reproducible, and useful.
 
-Built with [Astro](https://astro.build/) (static output), TypeScript strict, plain CSS with custom properties, and self-hosted Fontsource fonts.
+- **Website:** https://tcira.github.io/
+- **Email:** tcira.official@gmail.com
+- **Headquarters:** Dhaka, Bangladesh
+- **Founded:** November 2026
 
-## Stack
+## What we do
 
-- Astro 5 (static site)
-- Markdown content collections (`src/content/`)
-- Plain CSS custom properties (`src/styles/global.css`)
-- @fontsource-variable (Archivo headings and interface, Source Serif 4 text, Noto Sans Bengali)
-- Pagefind search (press `/` or use the search button; needs a build)
-- GitHub Pages via GitHub Actions
+- Publish peer-reviewed research in AI and its applications
+- Build open datasets and tools for the research community
+- Mentor research students and collaborate with academic partners
+- Apply AI to real-world problems in agriculture, healthcare, and beyond
 
-## Folder layout
+## Social accounts
 
-```
-src/
-  content/          # Markdown content collections (news, publications, updates, projects, blogs, team)
-  components/       # Astro components (Header, Footer, Hero, Seal, PageHead, Publication, ResearchAreas, …)
-  layouts/          # BaseLayout.astro
-  lib/              # availability.ts (collaboration status), content.ts (dates, DOI links, BibTeX, lab author names)
-  pages/            # Astro pages
-  styles/           # global.css
-public/
-  images/           # logo, seal/ (the logo split into rings), people/ (4:5 portraits), horizon.webp, og.png (social card)
-  robots.txt
-```
+- **GitHub:** https://github.com/tcira
+- **LinkedIn:** https://www.linkedin.com/company/tcira
 
-## How to run
+## Team
 
-```bash
-# Install dependencies
-npm install
+TCIRA is led by project administrators and senior research associates, supported by research students and academic collaborators. See the full team on our [website](https://tcira.github.io/team).
 
-# Start dev server
-npm run dev
+## Publications
 
-# Build for production
-npm run build
+Our research is published in IEEE conferences, journals, and preprint servers. Browse the full list on our [publications page](https://tcira.github.io/publications).
 
-# Preview production build locally
-npm run preview
-```
+## Collaborations
 
-## How to edit content
+We welcome research ideas and collaborations. If you have a question or want to join a project, reach out at tcira.official@gmail.com. See our [collaborations page](https://tcira.github.io/collaborations) for details.
 
-Content lives in Markdown files under `src/content/`, one folder per collection:
+## Contact
 
-- `news/` — AI News of the Week and archive
-- `publications/` — Journal papers, conference papers, pre-prints, scientific reports
-- `updates/` — Dated timeline items
-- `projects/` — Ongoing and completed projects
-- `blogs/` — Personal writing
-- `team/` — Lab members and collaborators
-
-Every entry requires a `draft` field. Draft entries (`draft: true`) never appear in the production build.
-
-Never invent people, papers, DOIs, dates, partners, statistics or news. Use `[FILL]` for placeholder text that needs lab approval.
-
-After adding or editing content, run `npm run build` to verify the build stays clean.
-
-### What the design does with your content
-
-- Anything still marked `[FILL]` is hidden from visitors, and appears once you fill it in.
-- "Copy BibTeX" uses the entry's own `bibtex`. If that is `[FILL]`, it is built from the entry's title, authors, venue, year and DOI.
-- Set `featured: true` on a publication to choose what Home shows. With none set, Home shows the four most recent.
-- Bold author names come from `LAB_AUTHORS` in `src/lib/content.ts`. Add new members there.
-- Team photos look best at 800 × 1000 px. Save them in `public/images/people/`.
-- Colours, type and spacing are the tokens at the top of `src/styles/global.css`.
-
-### Collaboration availability
-
-Edit `src/lib/availability.ts` — it is the single source of truth shown on Home ("Work with us") and /collaborations:
-
-```ts
-export const availability = {
-  status: 'Open', // 'Open' | 'Limited' | 'Closed'
-  updated: '2026-12-22',
-};
-```
-
-## How to deploy
-
-Push to the `main` branch. GitHub Actions builds the site and deploys to GitHub Pages at https://tcira.github.io/.
-
-See `.github/workflows/deploy.yml`.
-
-## Quality
-
-Run `npm run build` and confirm it completes cleanly. The build includes Pagefind search indexing. Review the site at 360, 390, 768, 1100 and 1440px viewports before deploying.
+- **Email:** tcira.official@gmail.com
+- **Website:** https://tcira.github.io/
+- **GitHub:** https://github.com/tcira
+- **LinkedIn:** https://www.linkedin.com/company/tcira
