@@ -7,6 +7,7 @@ authors:
   - Sonjoy Bhattacharjee
   - Sadman Haque Bhuiyan
   - Samanta Ghosh
+  - Rafi Ahamed
 type: conference
 venue: "2026 IEEE 18th International Conference on Computational Intelligence and Communication Networks (CICN)"
 year: 2026
