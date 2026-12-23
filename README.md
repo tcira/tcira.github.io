@@ -1,4 +1,4 @@
-# TCIRA — The Center for Innovation and Research in AI
+# TCIRA â€” The Center for Innovation and Research in AI
 
 **TCIRA** is a research lab focused on artificial intelligence and its application to problems that matter. We work on computer vision, natural language processing, state space models, and machine learning, with an emphasis on research that is rigorous, reproducible, and useful.
 
@@ -22,7 +22,7 @@
 
 ## Team
 
-TCIRA is led by project administrators and senior research associates, supported by research students and academic collaborators. See the full team on our [website](https://tcira.github.io/team).
+TCIRA is led by [Rafi Ahamed](https://github.com/RafiAhamed07) and [Md. Abir Rahman](https://github.com/abirrahman26), supported by senior research associates, research students and academic collaborators. See the full team on our [website](https://tcira.github.io/team).
 
 ## Publications
 
@@ -39,4 +39,3 @@ We welcome research ideas and collaborations. If you have a question or want to 
 - **GitHub:** https://github.com/tcira
 - **LinkedIn:** https://www.linkedin.com/company/tcira
 - **Facebook:** https://www.facebook.com/tcira.lab
-
