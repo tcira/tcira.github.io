@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="winter">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TCIRA Lab — The Center for Innovation and Research in AI</title>
+  <link rel="icon" type="image/svg+xml" href="TCIRA_Final.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- daisyUI + Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome & Academicons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-base-100 text-base-content">
+
+  <div class="drawer">
+    <input id="mobile-drawer" type="checkbox" class="drawer-toggle" />
+    <div class="drawer-content flex flex-col">
+
+      <!-- Navbar -->
+      <header class="sticky top-0 z-40 tcira-nav">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <label for="mobile-drawer" aria-label="open sidebar" class="btn btn-ghost btn-sm btn-square lg:hidden text-slate-200">
+              <i class="fas fa-bars text-lg"></i>
+            </label>
+            <a href="#home" class="flex items-center gap-3 text-white font-display font-bold text-lg tracking-tight">
+              <img src="TCIRA_Final.svg" alt="TCIRA Lab Logo" class="h-[39px] w-auto">
+              <span>TCIRA Lab</span>
+            </a>
+          </div>
+          <nav class="hidden lg:flex items-center">
+            <ul class="flex items-center gap-1 list-none m-0 p-0">
+              <li><a href="#home" class="nav-link px-3.5 py-2 rounded-lg font-medium text-[15px]">Home</a></li>
+              <li><a href="#news" class="nav-link px-3.5 py-2 rounded-lg font-medium text-[15px]">News</a></li>
+              <li><a href="#publications" class="nav-link px-3.5 py-2 rounded-lg font-medium text-[15px]">Publications</a></li>
+              <li><a href="#research" class="nav-link px-3.5 py-2 rounded-lg font-medium text-[15px]">Ongoing Projects</a></li>
+              <li><a href="#team" class="nav-link px-3.5 py-2 rounded-lg font-medium text-[15px]">Team</a></li>
+              <li><a href="#contact" class="nav-link px-3.5 py-2 rounded-lg font-medium text-[15px]">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Home / Hero Section -->
+      <section id="home" class="tcira-hero py-16 sm:py-20 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto text-center">
+          <img src="TCIRA_Final.svg" alt="TCIRA Lab Logo" class="hero-logo mx-auto mb-6 animate-fade-up">
+          <h1 class="font-serif-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight mb-4 animate-fade-up">
+            The Center for Innovation and Research in AI
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed animate-fade-up-delay">
+            We are a group of researchers dedicated to advancing Artificial Intelligence, Machine Learning, Computer Vision, and State Sequence Models.
+          </p>
+        </div>
+      </section>
+
+      <!-- News Section -->
+      <section id="news" class="py-16 px-4 sm:px-6 bg-slate-50 border-b border-slate-200 reveal">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-gray-900 pb-3 mb-8 border-b border-gray-200">
+            News
+          </h2>
+          <div class="divide-y divide-slate-200 bg-white border border-slate-200 rounded-xl shadow-sm">
+            <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-5 hover:bg-slate-50/70 transition-colors">
+              <span class="badge badge-info badge-outline font-mono-code text-xs font-semibold shrink-0">Oct 2026</span>
+              <p class="text-slate-700 text-sm sm:text-base">
+                Paper accepted: "BengalGrid: A Decade-Scale Hourly Dataset of Bangladesh Power Supply by Source Type" published. Dataset now available on Mendeley Data (CC BY 4.0).
+              </p>
+            </div>
+            <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-5 hover:bg-slate-50/70 transition-colors">
+              <span class="badge badge-info badge-outline font-mono-code text-xs font-semibold shrink-0">Jun 2026</span>
+              <p class="text-slate-700 text-sm sm:text-base">
+                Conference papers accepted: "An Ensemble Deep Learning Approach for Reliable and Scalable Lemon Leaf Disease Classification", "CottonLeafVision: An Explainable and Robust Deep Learning Framework for Cotton Leaf Disease Classification", and "TeaLeafVision: An Explainable and Robust Deep Learning Framework for Tea Leaf Disease Classification".
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Publications Section -->
+      <section id="publications" class="py-16 px-4 sm:px-6 bg-white reveal">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-gray-900 pb-3 mb-8 border-b border-gray-200">
+            Publications
+          </h2>
+
+          <h3 class="font-display text-lg font-bold text-slate-800 mb-4">Articles</h3>
+          <div class="space-y-4 mb-10">
+            <div class="card bg-white refined-card">
+              <div class="card-body p-5">
+                <h4 class="font-display font-semibold text-slate-900 text-base sm:text-lg">
+                  BengalGrid: A Decade-Scale Hourly Dataset of Bangladesh Power Supply by Source Type
+                </h4>
+                <p class="text-slate-600 text-sm">Md. Abir Rahman, Rafi Ahamed, Munaia Jannat Easha, Tasnia Tarannum Roza</p>
+                <p class="text-slate-500 text-sm italic">Oct 2026</p>
+                <div class="flex flex-wrap gap-2 mt-2">
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-file-pdf"></i> Paper</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fab fa-github"></i> Code</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-quote-right"></i> BibTeX</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="font-display text-lg font-bold text-slate-800 mb-4">Conference Papers</h3>
+          <div class="space-y-4">
+            <div class="card bg-white border border-slate-200 chakra-card">
+              <div class="card-body p-5">
+                <h4 class="font-display font-semibold text-slate-900 text-base sm:text-lg">
+                  An Ensemble Deep Learning Approach for Reliable and Scalable Lemon Leaf Disease Classification
+                </h4>
+                <p class="text-slate-600 text-sm">Shayan Abrar, Sudeepta Mandal, Abdul Awal Yasir, [..], Rafi Ahamed</p>
+                <p class="text-slate-500 text-sm italic">Jun 2026</p>
+                <div class="flex flex-wrap gap-2 mt-2">
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-file-pdf"></i> Paper</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fab fa-github"></i> Code</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-database"></i> Dataset</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-quote-right"></i> BibTeX</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card bg-white border border-slate-200 chakra-card">
+              <div class="card-body p-5">
+                <h4 class="font-display font-semibold text-slate-900 text-base sm:text-lg">
+                  CottonLeafVision: An Explainable and Robust Deep Learning Framework for Cotton Leaf Disease Classification
+                </h4>
+                <p class="text-slate-600 text-sm">Rafi Ahamed, Md. Abir Rahman, Tasnia Tarannum Roza, [..], Sudeepta Mandal</p>
+                <p class="text-slate-500 text-sm italic">Jun 2026</p>
+                <div class="flex flex-wrap gap-2 mt-2">
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-file-pdf"></i> Paper</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fab fa-github"></i> Code</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-database"></i> Dataset</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-quote-right"></i> BibTeX</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card bg-white refined-card">
+              <div class="card-body p-5">
+                <h4 class="font-display font-semibold text-slate-900 text-base sm:text-lg">
+                  TeaLeafVision: An Explainable and Robust Deep Learning Framework for Tea Leaf Disease Classification
+                </h4>
+                <p class="text-slate-600 text-sm">Rafi Ahamed, Sidratul Moon Nafsin, Md. Abir Rahman, [..], Abu Raihan</p>
+                <p class="text-slate-500 text-sm italic">Apr 2026</p>
+                <div class="flex flex-wrap gap-2 mt-2">
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-file-pdf"></i> Paper</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fab fa-github"></i> Code</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-database"></i> Dataset</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-quote-right"></i> BibTeX</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="font-display text-lg font-bold text-slate-800 mb-4">Preprints & Technical Reports</h3>
+          <div class="space-y-4">
+            <div class="card bg-white refined-card">
+              <div class="card-body p-5">
+                <h4 class="font-display font-semibold text-slate-900 text-base sm:text-lg">
+                  Evaluating Crop Recommendation Systems Across Diverse Datasets: A Machine Learning Perspective
+                </h4>
+                <p class="text-slate-600 text-sm">Noor E Alam, Rafi Ahamed, Salma Tabassum</p>
+                <p class="text-slate-500 text-sm italic">Apr 2026</p>
+                <div class="flex flex-wrap gap-2 mt-2">
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-file-pdf"></i> Paper</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fab fa-github"></i> Code</a>
+                  <a href="#" class="btn btn-xs btn-outline font-mono-code"><i class="fas fa-quote-right"></i> BibTeX</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ongoing Projects Section -->
+      <section id="research" class="py-16 px-4 sm:px-6 bg-slate-50 border-y border-slate-200 reveal">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-gray-900 pb-3 mb-8 border-b border-gray-200">
+            Ongoing Projects
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="card bg-white refined-card">
+              <div class="card-body p-6">
+                <h3 class="card-title font-display text-lg text-slate-900">BengalGrid: Bangladesh Power Grid Dataset</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                  A decade-scale hourly dataset of Bangladesh's electricity supply by source type, including cross-border imports from India and Nepal. The dataset contains 104,134 records (April 2015 – October 2026) and supports research on generation forecasting, fuel-mix assessment, import analysis, and anomaly detection. Openly available through Mendeley Data under CC BY 4.0 license.
+                </p>
+                <div class="card-actions mt-3">
+                  <a href="#" class="link link-primary text-sm font-semibold no-underline hover:underline">View Dataset &rarr;</a>
+                </div>
+              </div>
+            </div>
+            <div class="card bg-white refined-card">
+              <div class="card-body p-6">
+                <h3 class="card-title font-display text-lg text-slate-900">Deep Learning for Crop & Leaf Disease Classification</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                  Research frameworks for automated disease detection in agriculture, including models for lemon leaf, cotton leaf, and tea leaf disease classification. These systems use ensemble deep learning models (InceptionV3, MobileNetV2, DenseNet201) with Grad-CAM visualization and adversarial training to achieve high accuracy (up to 99.27%) on respective datasets. Prototypes developed for real-life agricultural applications.
+                </p>
+                <div class="card-actions mt-3">
+                  <a href="#" class="link link-primary text-sm font-semibold no-underline hover:underline">View Projects &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meet the Team Section -->
+      <section id="team" class="py-16 px-4 sm:px-6 bg-white reveal">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-gray-900 pb-3 mb-8 border-b border-gray-200">
+            Meet the Team
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- Rafi Ahamed -->
+            <div class="terminal-card flex flex-col">
+              <div class="terminal-bar">
+                <div class="terminal-dots">
+                  <span class="terminal-dot red"></span>
+                  <span class="terminal-dot yellow"></span>
+                  <span class="terminal-dot green"></span>
+                </div>
+                <span class="terminal-title">rafi@tcira:~</span>
+              </div>
+              <div class="p-6 flex flex-col items-center text-center">
+                <img src="rafi.jpg" alt="Rafi Ahamed" class="team-avatar mb-4">
+                <h3 class="font-mono-code font-semibold text-white text-base mb-1">Rafi Ahamed</h3>
+                <p class="font-mono-code text-sky-400 text-xs leading-relaxed mb-4">
+                  Dept. of CSE<br>East West University
+                </p>
+                <p class="text-slate-400 text-xs font-mono-code mb-4">
+                  Research focus: Deep Learning for Agriculture, Disease Classification, and Energy Analytics
+                </p>
+                <div class="flex gap-2">
+                  <a href="#" title="Google Scholar" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="ai ai-google-scholar"></i></a>
+                  <a href="#" title="GitHub" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="fab fa-github"></i></a>
+                  <a href="#" title="LinkedIn" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="fab fa-linkedin"></i></a>
+                  <a href="mailto:tcira.official@gmail.com" title="Email" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="fas fa-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Md. Abir Rahman -->
+            <div class="terminal-card flex flex-col">
+              <div class="terminal-bar">
+                <div class="terminal-dots">
+                  <span class="terminal-dot red"></span>
+                  <span class="terminal-dot yellow"></span>
+                  <span class="terminal-dot green"></span>
+                </div>
+                <span class="terminal-title">abir@tcira:~</span>
+              </div>
+              <div class="p-6 flex flex-col items-center text-center">
+                <img src="abir.jpg" alt="Md. Abir Rahman" class="team-avatar mb-4">
+                <h3 class="font-mono-code font-semibold text-white text-base mb-1">Md. Abir Rahman</h3>
+                <p class="font-mono-code text-sky-400 text-xs leading-relaxed mb-4">
+                  Dept. of CSE<br>East West University
+                </p>
+                <p class="text-slate-400 text-xs font-mono-code mb-4">
+                  Research focus: Power Grid Analytics, Dataset Development, and Machine Learning
+                </p>
+                <div class="flex gap-2">
+                  <a href="#" title="Google Scholar" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="ai ai-google-scholar"></i></a>
+                  <a href="#" title="GitHub" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="fab fa-github"></i></a>
+                  <a href="#" title="LinkedIn" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="fab fa-linkedin"></i></a>
+                  <a href="mailto:tcira.official@gmail.com" title="Email" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="fas fa-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tasnia Tarannum Roza -->
+            <div class="terminal-card flex flex-col">
+              <div class="terminal-bar">
+                <div class="terminal-dots">
+                  <span class="terminal-dot red"></span>
+                  <span class="terminal-dot yellow"></span>
+                  <span class="terminal-dot green"></span>
+                </div>
+                <span class="terminal-title">roza@tcira:~</span>
+              </div>
+              <div class="p-6 flex flex-col items-center text-center">
+                <img src="roza.jpg" alt="Tasnia Tarannum Roza" class="team-avatar mb-4">
+                <h3 class="font-mono-code font-semibold text-white text-base mb-1">Tasnia Tarannum Roza</h3>
+                <p class="font-mono-code text-sky-400 text-xs leading-relaxed mb-4">
+                  Dept. of CSE<br>East West University
+                </p>
+                <p class="text-slate-400 text-xs font-mono-code mb-4">
+                  Research focus: Deep Learning for Disease Classification (Cotton & Tea Leaves)
+                </p>
+                <div class="flex gap-2">
+                  <a href="#" title="Google Scholar" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="ai ai-google-scholar"></i></a>
+                  <a href="#" title="GitHub" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="fab fa-github"></i></a>
+                  <a href="#" title="LinkedIn" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="fab fa-linkedin"></i></a>
+                  <a href="mailto:tcira.official@gmail.com" title="Email" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="fas fa-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Munaia Jannat Easha -->
+            <div class="terminal-card flex flex-col">
+              <div class="terminal-bar">
+                <div class="terminal-dots">
+                  <span class="terminal-dot red"></span>
+                  <span class="terminal-dot yellow"></span>
+                  <span class="terminal-dot green"></span>
+                </div>
+                <span class="terminal-title">easha@tcira:~</span>
+              </div>
+              <div class="p-6 flex flex-col items-center text-center">
+                <img src="easha.jpg" alt="Munaia Jannat Easha" class="team-avatar mb-4">
+                <h3 class="font-mono-code font-semibold text-white text-base mb-1">Munaia Jannat Easha</h3>
+                <p class="font-mono-code text-sky-400 text-xs leading-relaxed mb-4">
+                  Dept. of CSE<br>East West University
+                </p>
+                <p class="text-slate-400 text-xs font-mono-code mb-4">
+                  Research focus: Energy Analytics and Dataset Development
+                </p>
+                <div class="flex gap-2">
+                  <a href="#" title="Google Scholar" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="ai ai-google-scholar"></i></a>
+                  <a href="#" title="GitHub" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="fab fa-github"></i></a>
+                  <a href="#" title="LinkedIn" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="fab fa-linkedin"></i></a>
+                  <a href="mailto:tcira.official@gmail.com" title="Email" class="btn btn-sm btn-square btn-ghost border border-slate-700 text-slate-300 hover:bg-sky-500 hover:text-white hover:border-sky-500"><i class="fas fa-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer / Contact Section -->
+      <footer id="contact" class="bg-slate-950 text-slate-300 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h5 class="font-display font-bold text-white text-lg mb-2">TCIRA Lab</h5>
+            <p class="text-slate-400 text-sm leading-relaxed mb-3">
+              The Center for Innovation and Research in AI<br>
+              Department of Computer Science and Engineering, East West University
+            </p>
+            <p class="text-sm">
+              Email: <a href="mailto:tcira.official@gmail.com" class="text-sky-400 hover:underline">tcira.official@gmail.com</a>
+            </p>
+          </div>
+          <div class="md:text-right">
+            <h5 class="font-display font-bold text-white text-lg mb-2">Links</h5>
+            <ul class="space-y-1 text-sm">
+              <li><a href="#" class="text-sky-400 hover:underline">GitHub</a></li>
+              <li><a href="#" class="text-sky-400 hover:underline">Google Scholar</a></li>
+              <li><a href="#" class="text-sky-400 hover:underline">LinkedIn</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="bg-black/40 py-4 text-center text-xs text-slate-500 border-t border-slate-900">
+          &copy; 2026 TCIRA [The Center for Innovation and Research in AI] Lab. All rights reserved.
+        </div>
+      </footer>
+
+    </div>
+
+    <!-- Mobile Drawer Sidebar -->
+    <div class="drawer-side z-50">
+      <label for="mobile-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
+      <div class="w-64 min-h-full bg-white flex flex-col">
+        <div class="bg-slate-900 p-6 flex items-center justify-center">
+          <img src="TCIRA_Final.svg" alt="TCIRA Lab Logo" class="h-[92px] w-auto">
+        </div>
+        <ul class="menu p-4 gap-1 text-slate-800 font-medium">
+          <li><a href="#home" onclick="document.getElementById('mobile-drawer').checked=false">Home</a></li>
+          <li><a href="#news" onclick="document.getElementById('mobile-drawer').checked=false">News</a></li>
+          <li><a href="#publications" onclick="document.getElementById('mobile-drawer').checked=false">Publications</a></li>
+          <li><a href="#research" onclick="document.getElementById('mobile-drawer').checked=false">Ongoing Projects</a></li>
+          <li><a href="#team" onclick="document.getElementById('mobile-drawer').checked=false">Team</a></li>
+          <li><a href="#contact" onclick="document.getElementById('mobile-drawer').checked=false">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
