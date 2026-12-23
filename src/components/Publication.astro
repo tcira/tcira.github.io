@@ -21,7 +21,7 @@ const links = [
     <p class="venue">{d.venue}, {d.year}</p>
     {!compact && (
       <>
-        <p class="facts"><span>{PUBLICATION_TYPES[d.type]}</span><span>{d.status}</span></p>
+        <p class="facts"><span>{PUBLICATION_TYPES[d.type]}</span>{filled(d.status) && <span>{d.status}</span>}</p>
         <div class="actions">
           {links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}<Arrow out /></a>)}
           <button type="button" data-copy={bibtexFor(entry)}>Copy BibTeX</button>

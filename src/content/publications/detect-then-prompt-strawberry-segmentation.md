@@ -2,7 +2,7 @@
 title: "Detect, Then Prompt: Zero-Shot Strawberry Instance Segmentation Using YOLO and SAM"
 authors:
   - Md. Abir Rahman
-  - Sudeep Ta Mandal
+  - Sudeepta Mandal
   - Inteshar
   - Mohammad Asif Khan
   - Md. Saiful Islam Tarif
