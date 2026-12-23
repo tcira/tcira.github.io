@@ -20,7 +20,7 @@ const publications = defineCollection({
     type: z.enum(['journal', 'conference', 'preprint', 'report']),
     venue: z.string(),
     year: z.number(),
-    status: z.string(),
+status: z.string().optional(),
     doi: z.string().optional(),
     pdf: z.string().optional(),
     code: z.string().optional(),

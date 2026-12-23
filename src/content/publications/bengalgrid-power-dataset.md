@@ -8,7 +8,7 @@ authors:
 type: preprint
 venue: "Research Square (Springer Nature Preprint)"
 year: 2026
-status: "Accepted / Published"
+status: "[FILL]"
 doi: "10.21203/rs.3.rs-11381576"
 pdf: "[FILL]"
 code: "[FILL]"

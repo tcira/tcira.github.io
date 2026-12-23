@@ -1,5 +1,5 @@
 ---
-name: Rafi Ahmed
+name: Rafi Ahamed
 group: project-administrators
 role: CV, NLP, SSM, ML
 affiliation: Department of Computer Science and Engineering · East West University, Bangladesh
