@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import Hero from '../components/Hero.astro';
+import Publication from '../components/Publication.astro';
+import ResearchAreas from '../components/ResearchAreas.astro';
+import { getCollection } from 'astro:content';
+import { formatDate, isoDay, newestFirst } from '../lib/content';
+
+const updates = (await getCollection('updates', ({ data }) => !data.draft)).sort(newestFirst);
+const publications = (await getCollection('publications', ({ data }) => !data.draft)).sort((a, b) => b.data.year - a.data.year);
+const projects = await getCollection('projects', ({ data }) => !data.draft && data.status === 'ongoing');
+const [weekly] = (await getCollection('news', ({ data }) => !data.draft && data.weekly)).sort(newestFirst);
+
+// Set `featured: true` on a publication to choose what shows here
+const featured = publications.filter((p) => p.data.featured);
+const papers = (featured.length ? featured : publications).slice(0, 4);
+const [project] = projects;
+const [update] = updates;
+
+const founders = [
+  { name: 'Rafi Ahamed', photo: '/images/people/rafi.webp' },
+  { name: 'Md. Abir Rahman', photo: '/images/people/abir.webp' },
+];
+---
+<BaseLayout title="Home">
+  <Hero />
+
+  <section class="band wrap about" aria-labelledby="about-heading">
+    <h2 id="about-heading" class="rise">About TCIRA</h2>
+    <div class="columns">
+      <div class="rise">
+        <p>We develop and test machine learning methods that help people see patterns in data, make better-informed decisions and build tools they can rely on. Our work centres on computer vision and medical image analysis, with a growing interest in language technology for Bangla and in AI for the environment and energy. We also welcome ideas that cross into other fields, because many useful questions sit between disciplines.</p>
+        <details>
+          <summary>How we work</summary>
+          <p>At our lab, every investigation is grounded in empirical rigor, rigorous benchmarking, and transparent error analysis. We believe that true scientific progress in artificial intelligence requires looking beyond standard metrics to understand failure modes, boundary conditions, and real-world robustness.</p>
+          <p>By combining theoretical inquiry with practical experimentation, our team investigates how neural architectures generalize across diverse domains, handle out-of-distribution shifts, and maintain reliability under constrained computational resources. Our researchers actively examine the societal and ethical implications of automated decision-making systems, ensuring that our technical developments align with principles of fairness, accountability, and safety in deployment.</p>
+        </details>
+      </div>
+      <div class="rise">
+        <p>TCIRA is a student-led, community-driven research lab. We bring together students, researchers and academic collaborators to learn from one another and produce work that can be checked and built upon. Our mission is to share knowledge of AI, mentor new researchers and explore questions that are still open. Through teaching, mentorship and research, we aim to make a meaningful contribution in Bangladesh and to the wider research community.</p>
+        <details>
+          <summary>Our community and publications</summary>
+          <p>Our research achievements and rigorous peer-reviewed contributions have been proudly accepted and published in esteemed international venues and conferences, including IEEE CSNT, WIECON-ECE, CICN, and Springer ICCCNET. These publications reflect our persistent commitment to rigorous academic standards, reproducible workflows, and collaborative innovation.</p>
+          <p>We foster an open, inclusive environment where junior members receive hands-on guidance from experienced peers, learning how to formulate novel hypotheses, design unbiased experimental comparisons, articulate complex findings clearly, and engage constructively with the global scientific discourse.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap areas-band" aria-labelledby="areas-heading">
+    <div class="section-head"><h2 id="areas-heading">Research areas</h2></div>
+    <div class="areas">
+      <article class="area rise">
+        <h3>Computer Vision</h3>
+        <p>Leaf disease, retinal scans and fruit in the field.</p>
+      </article>
+      <article class="area rise">
+        <h3>Natural Language Processing</h3>
+        <p>A growing interest in language technology for Bangla.</p>
+      </article>
+      <article class="area rise">
+        <h3>State Space Models</h3>
+        <p>Models that read a sequence one step at a time and carry a running memory.</p>
+      </article>
+    </div>
+  </section>
+
+  {papers.length > 0 && (
+    <section class="band wrap" aria-labelledby="papers-heading">
+      <div class="section-head">
+        <h2 id="papers-heading">{featured.length ? 'Selected papers' : 'Recent papers'}</h2>
+        <a class="arrow" href="/publications"><span>All {publications.length} publications</span><Arrow /></a>
+      </div>
+      {papers.map((entry) => <Publication entry={entry} compact />)}
+    </section>
+  )}
+
+  {(project || update) && (
+    <section class="now" aria-label="In the lab now">
+      {project && (
+        <a class="project" href={`/projects/${project.slug}`}>
+          <h2>{project.data.title}</h2>
+          <p class="lead">{project.data.question}</p>
+          <span class="arrow"><span>See the project</span><Arrow /></span>
+        </a>
+      )}
+      {update && (
+        <a class="update" href="/updates">
+          <time datetime={isoDay(update.data.date)}>{formatDate(update.data.date)}</time>
+          <h3>{update.data.title}</h3>
+          <p>{update.data.text}</p>
+          <span class="arrow"><span>All updates</span><Arrow /></span>
+        </a>
+      )}
+    </section>
+  )}
+
+  {weekly && (
+    <section class="band wrap split" aria-labelledby="news-heading">
+      <h2 id="news-heading">AI News of the Week</h2>
+      <div>
+        <h3>{weekly.data.title}</h3>
+        <p class="lead weekly">{weekly.data.summary}</p>
+        <a class="arrow" href={`/ai-news/${weekly.slug}`}><span>Read more</span><Arrow /></a>
+      </div>
+    </section>
+  )}
+
+  <section class="band wrap split began" aria-labelledby="beginning-heading">
+    <div class="story">
+      <h2 id="beginning-heading">How TCIRA began</h2>
+      <p>TCIRA began with two people, Rafi and Abir, who took the first steps to build a research lab of their own. They wanted a place where interest in AI could turn into steady research work: somewhere to bring an unfinished idea, get honest questions about it and keep working until it could stand up to review.</p>
+      <p>Building that place meant starting from the basics: giving the lab a name and an identity, deciding how members would work together and opening a way for others to learn and contribute. The lab is still young, and this is the part of its story we are writing now.</p>
+      <a class="arrow" href="/team"><span>Meet the team</span><Arrow /></a>
+    </div>
+    <div class="founders">
+      {founders.map((f) => (
+        <figure>
+          <div class="photo wipe"><img src={f.photo} alt={f.name} width="800" height="1000" loading="lazy" /></div>
+          <figcaption><strong>{f.name}</strong>Founder and Director<br />Undergraduate student</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="mission" aria-labelledby="mission-heading">
+    <div class="wrap">
+      <h2 id="mission-heading" class="sr">Mission and Vision</h2>
+      <div class="pair">
+        <div class="rise"><h3>Mission</h3><p>At TCIRA, we work to:</p><ul><li><strong>Advance AI research with care.</strong> Help students and researchers move from studying AI to contributing to it, through mentored, hands-on and reproducible work.</li><li><strong>Turn research into useful solutions.</strong> Build methods and tools for real problems in areas such as healthcare, language and the environment.</li><li><strong>Grow a collaborative community.</strong> Bring students, professors, researchers and practitioners together to share knowledge and learn from one another.</li></ul></div>
+        <div class="rise"><h3>Vision</h3><p>We aim to become:</p><ul><li><strong>A trusted home for AI research.</strong> A lab whose work is known for being careful, honest and open to checking.</li><li><strong>A starting point for new researchers.</strong> A place where motivated students in Bangladesh can grow from reading their first paper to publishing their own work.</li><li><strong>A bridge between research and society.</strong> A community whose ideas reach beyond papers into tools and knowledge that help people.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>Headquarters: Dhaka, Bangladesh &nbsp;&nbsp;&nbsp; Founded: November, 2026 &nbsp;&nbsp;&nbsp; Email: tcira.official@gmail.com &nbsp;&nbsp;&nbsp;</span>
+      <span>Headquarters: Dhaka, Bangladesh &nbsp;&nbsp;&nbsp; Founded: November, 2026 &nbsp;&nbsp;&nbsp; Email: tcira.official@gmail.com &nbsp;&nbsp;&nbsp;</span>
+      <span>Headquarters: Dhaka, Bangladesh &nbsp;&nbsp;&nbsp; Founded: November, 2026 &nbsp;&nbsp;&nbsp; Email: tcira.official@gmail.com &nbsp;&nbsp;&nbsp;</span>
+      <span>Headquarters: Dhaka, Bangladesh &nbsp;&nbsp;&nbsp; Founded: November, 2026 &nbsp;&nbsp;&nbsp; Email: tcira.official@gmail.com &nbsp;&nbsp;&nbsp;</span>
+    </div>
+  </div>
+
+</BaseLayout>
+
+<style>
+  .ticker { overflow: hidden; white-space: nowrap; padding: 12px 0; background: var(--tint); width: 100vw; margin-left: calc(-50vw + 50%); }
+  .ticker-track { display: inline-block; animation: ticker 60s linear infinite; }
+  .ticker-track span { display: inline-block; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+</style>
+
+<style>
+  .about h2 { font-size: clamp(2.1rem, 5.2vw, 4.7rem); max-width: 19ch; }
+  .columns { display: grid; gap: 40px clamp(32px, 6vw, 96px); margin-top: clamp(36px, 5vw, 72px); }
+  .columns p { max-width: 62ch; }
+  summary { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 12px; cursor: pointer; list-style: none; font: 600 1rem/1.2 var(--font-heading); color: var(--accent); }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: ''; flex: none; width: 13px; height: 13px; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; transition: rotate .3s var(--ease); }
+  details[open] summary::before { rotate: 45deg; }
+  details p + p { margin-top: 1em; }
+
+  .areas { display: grid; gap: clamp(40px, 5vw, 56px) 24px; }
+  .area > p { color: var(--muted); max-width: 44ch; }
+  h3 { margin: 24px 0 8px; }
+  @media (min-width: 1000px) { .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .now { display: grid; color: #fff; }
+  .now > a { display: flex; flex-direction: column; align-items: start; text-decoration: none; padding: clamp(48px, 6vw, 88px) var(--gutter); min-width: 0; }
+  .now .arrow { margin-top: auto; padding-top: 32px; }
+  .now > a:hover .arrow > span { background-size: 0 1px; background-position: 100% 100%; }
+  .now > a:hover .arrow :global(svg) { transform: translateX(5px); }
+  .project { background: var(--crimson); }
+  .project .lead { max-width: 40ch; margin-top: 1em; }
+  .update { background: var(--navy); }
+  :global([data-theme='dark']) .update { background: #1B3354; }
+  .update time { font-size: 1rem; font-weight: 560; color: var(--pink); }
+  .update h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); margin: 14px 0 12px; }
+
+  .weekly { margin: .7em 0 1em; }
+  .story > p { max-width: 58ch; margin-top: 1.2em; }
+  .story > .arrow { margin-top: 22px; }
+  .founders { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 28px); align-items: start; }
+  .founders figure:last-child { margin-top: clamp(32px, 7vw, 104px); }
+  .photo { overflow: hidden; border-radius: 6px; }
+  .photo img { width: 100%; height: auto; transition: scale 1.1s var(--ease); }
+  figure:hover .photo img { scale: 1.045; }
+  figcaption { margin-top: 14px; font: 450 .94rem/1.45 var(--font-heading); color: var(--muted); }
+  figcaption strong { display: block; font-size: 1.1rem; font-weight: 640; color: var(--text); }
+
+  .mission { background: var(--tint); padding-block: var(--band); }
+  .pair { display: grid; gap: 44px clamp(32px, 6vw, 96px); margin-bottom: clamp(56px, 8vw, 112px); }
+  .pair h3 { color: var(--accent); }
+  .pair p { font: 560 clamp(1.45rem, 2.7vw, 2.4rem)/1.2 var(--font-heading); font-stretch: 108%; letter-spacing: -.018em; margin-top: 14px; text-wrap: balance; }
+  dl { display: grid; margin-top: 20px; border-top: 2px solid var(--text); }
+  dl > div { padding: 22px 0; border-bottom: 1px solid color-mix(in srgb, var(--text) 18%, transparent); }
+  dt { font-weight: 640; font-size: 1.15rem; margin-bottom: 4px; }
+  dd { max-width: 40ch; }
+  @media (min-width: 900px) {
+    .columns, .pair { grid-template-columns: 1fr 1fr; }
+    .now { grid-template-columns: 7fr 5fr; }
+    .project { padding-left: max(var(--gutter), calc((100vw - var(--wide)) / 2)) !important; }
+    .update { padding-right: max(var(--gutter), calc((100vw - var(--wide)) / 2)) !important; }
+    dl { grid-template-columns: repeat(4, 1fr); gap: 0 32px; }
+    dl > div { border: 0; }
+  }
+</style>

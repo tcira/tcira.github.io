@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import EntryList from '../components/EntryList.astro';
+import Filter from '../components/Filter.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { formatDate, newestFirst } from '../lib/content';
+
+const news = (await getCollection('news', ({ data }) => !data.draft)).sort(newestFirst);
+const lead = news.find((n) => n.data.weekly);
+const archive = news.filter((n) => n !== lead);
+const topics = [...new Set(archive.flatMap((n) => n.data.topics))].sort();
+const rows = archive.map((n) => ({ ...n.data, href: `/ai-news/${n.slug}`, meta: n.data.author, tags: n.data.topics }));
+---
+<BaseLayout title="AI News" description="AI developments worth your time, explained plainly with sources, from TCIRA.">
+  <PageHead title="AI News" intro="Developments in AI that we think are worth your time, explained plainly with their sources." rings={['pins', 'circuit']} />
+  <div class="wrap page">
+    {lead && (
+      <section class="split week" aria-labelledby="weekly-heading">
+        <div><h2 id="weekly-heading">AI News of the Week</h2><p class="muted ui">{formatDate(lead.data.date)}</p></div>
+        <div>
+          <h3>{lead.data.title}</h3>
+          <p class="lead">{lead.data.summary}</p>
+          <a class="btn" href={`/ai-news/${lead.slug}`}>Read more <Arrow /></a>
+        </div>
+      </section>
+    )}
+    {rows.length > 0 && (
+      <section aria-labelledby="archive-heading">
+        <h2 id="archive-heading">Archive</h2>
+        {topics.length > 0 && <Filter label="Show news by topic" options={topics.map((t): [string, string] => [t, t])} />}
+        <EntryList rows={rows} />
+      </section>
+    )}
+    {news.length === 0 && (
+      <div class="empty">
+        <h2>No news yet</h2>
+        <p class="lead">Each item will explain one development and link to its sources. You can follow along by RSS.</p>
+        <a class="btn" href="/rss.xml">Open the RSS feed <Arrow /></a>
+      </div>
+    )}
+  </div>
+</BaseLayout>
+<style>
+  .page { padding-block: clamp(48px, 7vw, 100px) var(--band); }
+  .week { margin-bottom: var(--band); }
+  .week .lead { margin: .8em 0 1.4em; }
+  #archive-heading { margin-bottom: 28px; }
+  .ui { margin-top: 12px; }
+</style>

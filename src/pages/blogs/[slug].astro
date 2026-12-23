@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import { formatDate, readingTime } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const blogs = await getCollection('blogs', ({ data }) => !data.draft);
+  return blogs.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+interface Props { entry: CollectionEntry<'blogs'> }
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const minutes = readingTime(entry.body || data.summary);
+---
+<BaseLayout title={data.title} description={data.summary} image={data.cover} type="article" publishedTime={data.date} author={data.author}>
+  <PageHead title={data.title} intro={`${formatDate(data.date)}, by ${data.author}. ${minutes} min read.`} rings={['ticks', 'net']} />
+  <article class="wrap page">
+    {data.cover && <img src={data.cover} alt="" />}
+    <p class="lead">{data.summary}</p>
+    <div class="prose"><Content /></div>
+    <p class="muted note">These views are the author’s own and do not represent a formal TCIRA policy.{data.tags.length > 0 && ` Tags: ${data.tags.join(', ')}.`}</p>
+    <a class="arrow" href="/blogs"><span>All blogs</span></a>
+  </article>
+</BaseLayout>
+<style>
+  .page { padding-block: clamp(48px, 7vw, 100px) var(--band); }
+  img { width: 100%; height: auto; border-radius: 6px; margin-bottom: 48px; }
+  .lead { max-width: 52ch; margin-bottom: 1.4em; }
+  .note { max-width: 66ch; margin: 48px 0 16px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .95rem; }
+</style>

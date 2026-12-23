@@ -1,0 +1,166 @@
+---
+import Mark from './Mark.astro';
+
+const path = Astro.url.pathname;
+const nav = [
+  { name: 'Publications', path: '/publications' },
+  { name: 'Projects', path: '/projects' },
+  { name: 'Team', path: '/team' },
+  { name: 'Updates', path: '/updates' },
+  { name: 'AI News', path: '/ai-news' },
+  { name: 'Blogs', path: '/blogs' },
+];
+const collab = { name: 'Collaborations', path: '/collaborations' };
+const current = (p: string) => (path.startsWith(p) ? 'page' : undefined);
+---
+<header class="site-header">
+  <div class="bar">
+    <a href="/" class="brand" aria-label="TCIRA home" aria-current={path === '/' ? 'page' : undefined}>
+      <Mark size={42} /><span>TCIRA</span>
+    </a>
+
+    <nav class="links" aria-label="Main">
+      <span class="pill" aria-hidden="true"></span>
+      {nav.map((n) => <a href={n.path} aria-current={current(n.path)}>{n.name}</a>)}
+    </nav>
+
+    <div class="tools">
+      <button class="tool" id="theme-toggle" type="button" aria-label="Switch theme">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" /></svg>
+      </button>
+      <a class="cta" href={collab.path} aria-current={current(collab.path)}>Work with us</a>
+      <button class="tool menu" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="menu" class="overlay" inert>
+  <nav aria-label="Menu">
+    {[{ name: 'Home', path: '/' }, ...nav, collab].map((n, i) => (
+      <a href={n.path} style={`--i:${i}`} aria-current={(n.path === '/' ? path === '/' : current(n.path)) ? 'page' : undefined}>{n.name}</a>
+    ))}
+  </nav>
+  <a class="mail" href="mailto:tcira.official@gmail.com">tcira.official@gmail.com</a>
+</div>
+
+<style>
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 100; color: #fff; transition: background-color .35s, color .35s, box-shadow .35s; font-family: var(--font-heading); }
+  .bar { display: flex; align-items: center; gap: 20px; height: var(--header-h); padding-inline: var(--gutter); max-width: calc(var(--wide) + var(--gutter) * 2); margin-inline: auto; transition: height .35s var(--ease); }
+  .site-header.solid { background: var(--bg); color: var(--text); box-shadow: 0 1px 0 var(--line); }
+  .site-header.solid .bar { height: 64px; }
+  .solid .brand :global(.mark) { color: var(--crimson); }
+  :global([data-theme='dark']) .solid .brand :global(.mark) { color: #fff; }
+
+  .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none; font-weight: 700; font-stretch: 118%; font-size: 1.3rem; letter-spacing: -.01em; }
+  .brand :global(.mark) { transition: rotate .9s var(--ease); }
+  .brand:hover :global(.mark) { rotate: 72deg; }
+
+  .links { position: relative; display: none; }
+  .links a { position: relative; display: inline-flex; align-items: center; height: 42px; padding: 0 14px; font-size: .94rem; font-weight: 530; text-decoration: none; white-space: nowrap; }
+  .links a[aria-current]::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 2px; background: currentColor; }
+  .pill { position: absolute; left: 0; top: 0; height: 42px; width: 0; border-radius: 999px; background: currentColor; opacity: 0; transition: transform .4s var(--ease), width .4s var(--ease), opacity .25s; }
+  .pill.on { opacity: .13; }
+
+  .tools { display: flex; align-items: center; gap: 4px; }
+  .tool { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; border-radius: 50%; cursor: pointer; position: relative; }
+  .tool::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: currentColor; opacity: 0; transition: opacity .2s; }
+  .tool:hover::before { opacity: .13; }
+  #theme-toggle svg { transition: rotate .6s var(--ease); }
+  :global([data-theme='dark']) #theme-toggle svg { rotate: 180deg; }
+  .cta { display: none; align-items: center; height: 44px; padding: 0 20px; margin-left: 10px; border-radius: 999px; background: #fff; color: var(--crimson); font-weight: 640; font-size: .94rem; text-decoration: none; transition: background-color .25s, color .25s; }
+  .cta:hover { background: var(--navy); color: #fff; }
+  .solid .cta { background: var(--crimson); color: #fff; }
+  .solid .cta:hover { background: var(--navy); }
+  :global([data-theme='dark']) .solid .cta:hover { background: #fff; color: var(--navy); }
+
+  .menu span { grid-area: 1 / 1; width: 22px; height: 2px; background: currentColor; transition: transform .35s var(--ease); }
+  .menu span:first-child { transform: translateY(-4px); }
+  .menu span:last-child { transform: translateY(4px); }
+  .menu[aria-expanded='true'] span:first-child { transform: rotate(45deg); }
+  .menu[aria-expanded='true'] span:last-child { transform: rotate(-45deg); }
+
+  .overlay { position: fixed; inset: 0; z-index: 90; background: var(--crimson); color: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; overflow-y: auto; padding: calc(var(--header-h) + 20px) var(--gutter) 32px; visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .55s var(--ease), visibility 0s .55s; }
+  .overlay.open { visibility: visible; clip-path: inset(0); transition: clip-path .55s var(--ease); }
+  .overlay nav a { display: block; padding: .16em 0; font: 640 clamp(1.8rem, 8.6vw, 3rem)/1.16 var(--font-heading); font-stretch: 112%; letter-spacing: -.02em; text-decoration: none; opacity: 0; transform: translateY(28px); transition: opacity .4s, transform .6s var(--ease); }
+  .overlay.open nav a { opacity: 1; transform: none; transition-delay: calc(90ms + var(--i) * 35ms); }
+  .overlay nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .16em; }
+  .mail { font-family: var(--font-heading); padding: 10px 0; }
+
+  @media (min-width: 640px) { .cta { display: inline-flex; } }
+  @media (min-width: 1060px) { .links { display: flex; } .menu, .overlay { display: none; } }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const menu = document.getElementById('menu')!;
+  const toggle = document.getElementById('menu-toggle')!;
+  const theme = document.getElementById('theme-toggle')!;
+
+  // Header turns solid once the page moves
+  const solid = () => header.classList.toggle('solid', scrollY > 24 && !menu.classList.contains('open'));
+  addEventListener('scroll', solid, { passive: true });
+  solid();
+
+  // Highlight that follows the pointer or keyboard focus
+  const links = header.querySelector<HTMLElement>('.links')!;
+  const pill = links.querySelector<HTMLElement>('.pill')!;
+  const follow = (e: Event) => {
+    const a = (e.target as Element).closest('a');
+    if (!a) return;
+    pill.style.width = `${a.offsetWidth}px`;
+    pill.style.transform = `translateX(${a.offsetLeft}px)`;
+    pill.classList.add('on');
+  };
+  links.addEventListener('pointerover', follow);
+  links.addEventListener('focusin', follow);
+  links.addEventListener('pointerleave', () => pill.classList.remove('on'));
+  links.addEventListener('focusout', () => pill.classList.remove('on'));
+
+  // Full-screen menu
+  const setMenu = (open: boolean) => {
+    menu.classList.toggle('open', open);
+    menu.toggleAttribute('inert', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    root.style.overflow = open ? 'hidden' : '';
+    solid();
+  };
+  toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) setMenu(false); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); }
+  });
+  matchMedia('(min-width: 1060px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
+  // Theme
+  const label = () => theme.setAttribute('aria-label', `Switch to ${root.dataset.theme === 'dark' ? 'light' : 'dark'} theme`);
+  label();
+  const flip = () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('tcira-theme', root.dataset.theme); } catch {}
+    label();
+  };
+  theme.addEventListener('click', async () => {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    if (root.classList.contains('is-switching')) return;
+    root.classList.add('is-switching');
+    const box = theme.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const change = document.startViewTransition(flip);
+    try {
+      await change.ready;
+      root.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' },
+      );
+      await change.finished;
+    } finally {
+      root.classList.remove('is-switching');
+    }
+  });
+</script>

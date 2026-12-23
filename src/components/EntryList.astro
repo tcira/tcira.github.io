@@ -1,0 +1,29 @@
+---
+// Rows for AI News and Blogs
+import { formatDate, isoDay } from '../lib/content';
+interface Row { href: string; title: string; date: string | Date; meta: string; summary: string; tags: string[] }
+interface Props { rows: Row[] }
+const { rows } = Astro.props;
+---
+<ul>
+  {rows.map((r) => (
+    <li data-tags={JSON.stringify(r.tags)}>
+      <a href={r.href}>
+        <p class="ui"><time datetime={isoDay(r.date)}>{formatDate(r.date)}</time><span>{r.meta}</span></p>
+        <div><h2>{r.title}</h2><p>{r.summary}</p></div>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  ul { margin-top: 40px; }
+  li { border-top: 1px solid var(--line); }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  li[hidden] { display: none; }
+  a { display: grid; gap: 12px clamp(28px, 5vw, 88px); padding: clamp(26px, 3.4vw, 46px) 0; text-decoration: none; }
+  h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); margin-bottom: .4em; transition: color .3s; }
+  a:hover h2 { color: var(--accent); }
+  .ui { display: grid; align-content: start; font-size: .95rem; color: var(--muted); }
+  time { color: var(--text); font-weight: 600; }
+  @media (min-width: 900px) { a { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } }
+</style>

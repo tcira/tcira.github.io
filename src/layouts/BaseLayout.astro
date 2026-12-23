@@ -1,0 +1,126 @@
+---
+import '../styles/global.css';
+import ThemeScript from '../components/ThemeScript.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string | Date;
+  author?: string;
+}
+
+const {
+  title = 'TCIRA',
+  description = 'The Center for Innovation and Research in AI (TCIRA) — a student-led research lab advancing responsible AI through research and collaboration.',
+  image = '/images/og.png',
+  type = 'website',
+  publishedTime,
+  author,
+} = Astro.props;
+
+const SITE = 'https://tcira.github.io';
+const NAME = 'The Center for Innovation and Research in AI';
+const url = `${SITE}${Astro.url.pathname}`;
+const ogImage = `${SITE}${image}`;
+const pageTitle = title === 'Home' ? `TCIRA · ${NAME}` : `${title} · TCIRA`;
+
+const publisher = {
+  '@type': 'Organization',
+  name: NAME,
+  url: `${SITE}/`,
+  logo: `${SITE}/images/TCIRA_Final.svg`,
+};
+const organization = {
+  '@context': 'https://schema.org',
+  ...publisher,
+  contactPoint: { '@type': 'ContactPoint', email: 'tcira.official@gmail.com' },
+  sameAs: ['https://github.com/tcira', 'https://www.facebook.com/tcira.lab'],
+};
+const article = type === 'article' && publishedTime && author && {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  author: { '@type': 'Person', name: author },
+  publisher,
+  datePublished: new Date(publishedTime).toISOString(),
+  url,
+  image: ogImage,
+  description,
+};
+// Keeps text such as "</script>" in an entry from ending the tag early
+const json = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#B80000" />
+    <meta name="description" content={description} />
+    <meta name="author" content="TCIRA Lab" />
+    <title>{pageTitle}</title>
+
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="TCIRA: AI News and Blogs" href="/rss.xml" />
+
+    <meta property="og:title" content={title === 'Home' ? NAME : title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="TCIRA" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <ThemeScript />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <Header />
+    <main id="main-content" data-pagefind-body>
+      <slot />
+    </main>
+    <Footer />
+    <script type="application/ld+json" is:inline set:html={json(organization)} />
+    {article && <script type="application/ld+json" is:inline set:html={json(article)} />}
+  </body>
+</html>
+
+<script>
+  // Any button with data-copy copies that text and says so
+  document.addEventListener('click', async (e) => {
+    const button = (e.target as Element).closest<HTMLButtonElement>('[data-copy]');
+    if (!button || button.dataset.busy) return;
+    const before = button.textContent;
+    button.dataset.busy = '1';
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Copy failed';
+    }
+    setTimeout(() => { button.textContent = before; delete button.dataset.busy; }, 1600);
+  });
+
+  // Filter chips: [data-filter-group] holds the chips, [data-tags] marks each item,
+  // and [data-filter-section] hides when nothing inside it matches
+  document.querySelectorAll<HTMLElement>('[data-filter-group]').forEach((group) => {
+    const chips = [...group.querySelectorAll<HTMLButtonElement>('button')];
+    group.addEventListener('click', (e) => {
+      const chip = (e.target as Element).closest('button');
+      if (!chip) return;
+      const want = chip.value;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      document.querySelectorAll<HTMLElement>('[data-tags]').forEach((item) => {
+        item.hidden = !!want && !JSON.parse(item.dataset.tags!).includes(want);
+      });
+      document.querySelectorAll<HTMLElement>('[data-filter-section]').forEach((s) => {
+        s.hidden = !s.querySelector('[data-tags]:not([hidden])');
+      });
+    });
+  });
+</script>

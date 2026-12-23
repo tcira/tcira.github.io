@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import { formatDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const news = await getCollection('news', ({ data }) => !data.draft);
+  return news.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+interface Props { entry: CollectionEntry<'news'> }
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+---
+<BaseLayout title={data.title} description={data.summary} type="article" publishedTime={data.date} author={data.author}>
+  <PageHead title={data.title} intro={`${formatDate(data.date)}, by ${data.author}`} rings={['pins', 'circuit']} />
+  <article class="wrap page">
+    <p class="lead">{data.summary}</p>
+    <div class="prose">
+      <Content />
+      <h2>Sources</h2>
+      <ul>{data.sources.map((s) => <li><a href={s} target="_blank" rel="noopener">{s}</a></li>)}</ul>
+      {data.topics.length > 0 && <p class="muted">Topics: {data.topics.join(', ')}</p>}
+    </div>
+    <a class="arrow" href="/ai-news"><span>All AI news</span></a>
+  </article>
+</BaseLayout>
+<style>
+  .page { padding-block: clamp(48px, 7vw, 100px) var(--band); }
+  .lead { max-width: 52ch; margin-bottom: 1.4em; }
+  li a { overflow-wrap: anywhere; }
+  .arrow { margin-top: 40px; }
+</style>

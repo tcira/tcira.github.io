@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { filled } from '../lib/content';
+
+const GROUPS = [
+  { key: 'advisors', label: 'Advisors' },
+  { key: 'project-administrators', label: 'Project Administrators' },
+  { key: 'senior-research-associates', label: 'Senior Research Associates' },
+  { key: 'research-students', label: 'Research Students' },
+  { key: 'academic-collaborators', label: 'Academic Collaborators' },
+];
+const all = (await getCollection('team', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
+const groups = GROUPS.map((g) => ({ ...g, people: all.filter((p) => p.data.group === g.key) })).filter((g) => g.people.length);
+
+const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+function linkName(url: string) {
+  if (url.startsWith('mailto:')) return 'Email';
+  if (url.includes('scholar.google')) return 'Google Scholar';
+  if (url.includes('github.com')) return 'GitHub';
+  if (url.includes('linkedin.com')) return 'LinkedIn';
+  return 'Website';
+}
+---
+<BaseLayout title="Team" description="The people of TCIRA, The Center for Innovation and Research in AI.">
+  <PageHead title="Team" intro="The TCIRA Lab family" rings={['circuit', 'net']} />
+  <div class="wrap page">
+    {all.length === 0 && <p class="lead">No team members listed yet.</p>}
+    {groups.map((g) => (
+      <section aria-labelledby={`team-${g.key}`}>
+        <h2 id={`team-${g.key}`} class="center-title">{g.label}</h2>
+        <ul class="center-cards">
+          {g.people.map(({ data }) => (
+            <li class="person-card">
+              <div class="photo wipe">
+                {data.photo ? <img src={data.photo} alt={data.name} width="800" height="1000" loading="lazy" /> : <span aria-hidden="true">{initials(data.name)}</span>}
+              </div>
+              <h3>{data.name}</h3>
+              <p class="role">{data.role}</p>
+              {filled(data.affiliation) && <p class="muted">{data.affiliation}</p>}
+              {data.interests.length > 0 && <p class="muted">Interests: {data.interests.join(', ')}</p>}
+              {data.links.length > 0 && (
+                <p class="links">
+                  {data.links.map((l) => <a href={l} aria-label={`${linkName(l)}, ${data.name}`} {...(l.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener' })}>{linkName(l)}</a>)}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <section class="split join">
+      <h2>Join a project</h2>
+      <div>
+        <p class="lead">Send your CV, your interests, relevant coursework or code, and your weekly time.</p>
+        <a class="btn" href="/collaborations">How to join <Arrow /></a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { padding-block: clamp(48px, 7vw, 100px) var(--band); }
+  section + section { margin-top: var(--band); }
+  section > h2 { margin-bottom: clamp(28px, 4vw, 52px); }
+  .center-title { text-align: center; }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 48px 24px; }
+  .center-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 32px; list-style: none; padding: 0; }
+  .person-card { width: 250px; text-align: center; }
+  .center-cards .links { justify-content: center; }
+  .photo { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: var(--pink); display: grid; place-items: center; color: var(--navy); font: 640 4rem/1 var(--font-heading); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.1s var(--ease); }
+  li:hover .photo img { scale: 1.045; }
+  li h3 { margin-top: 20px; }
+  .role { font: 540 .98rem/1.5 var(--font-heading); color: var(--accent); margin-bottom: 6px; }
+  .muted { font-size: .95rem; line-height: 1.45; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 13px; margin-top: 8px; font: 560 .86rem/1 var(--font-heading); }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .links a:hover { color: var(--accent); }
+  .join .btn { margin-top: 28px; }
+</style>

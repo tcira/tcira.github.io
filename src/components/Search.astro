@@ -1,0 +1,90 @@
+---
+// Site search. Uses the Pagefind index that `npm run build` writes to dist/pagefind.
+---
+<dialog id="search" aria-label="Search the site">
+  <form method="dialog">
+    <label class="sr" for="search-input">Search papers, projects and people</label>
+    <input id="search-input" type="search" placeholder="Search papers, projects and people" autocomplete="off" />
+    <button type="submit" aria-label="Close search">Close</button>
+  </form>
+  <p id="search-status" role="status"></p>
+  <ul id="search-results"></ul>
+</dialog>
+
+<style is:global>
+  #search { width: min(760px, calc(100vw - 32px)); max-height: min(640px, 82vh); margin: 9vh auto auto; border: 0; border-radius: 18px; background: var(--bg); color: var(--text); overflow: auto; overscroll-behavior: contain; }
+  #search::backdrop { background: rgb(10 21 36 / .66); }
+  #search[open] { animation: search-in .4s var(--ease); }
+  @keyframes search-in { from { opacity: 0; transform: translateY(-20px); } }
+  #search form { position: sticky; top: 0; display: flex; background: var(--bg); border-bottom: 1px solid var(--line); }
+  #search input { flex: 1; min-width: 0; height: 72px; padding: 0 0 0 26px; border: 0; background: none; font-size: 1.2rem; outline: none; }
+  #search input::placeholder { color: var(--muted); }
+  #search form button { border: 0; background: none; padding: 0 26px; cursor: pointer; font-size: .94rem; color: var(--muted); }
+  #search-status { padding: 18px 26px; color: var(--muted); font-size: .95rem; }
+  #search-status:empty { display: none; }
+  #search-results a { display: block; padding: 16px 26px; text-decoration: none; border-bottom: 1px solid var(--line); }
+  #search-results a:hover, #search-results a:focus-visible { background: var(--tint); outline-offset: -3px; }
+  #search-results strong { font-family: var(--font-heading); font-weight: 620; }
+  #search-results p { font-size: .92rem; color: var(--muted); line-height: 1.45; }
+  #search-results mark { background: none; color: var(--accent); font-weight: 700; }
+</style>
+
+<script>
+  const box = document.getElementById('search') as HTMLDialogElement;
+  const input = document.getElementById('search-input') as HTMLInputElement;
+  const status = document.getElementById('search-status')!;
+  const list = document.getElementById('search-results')!;
+  let engine: any;
+
+  const open = async () => {
+    if (box.open) return;
+    box.showModal();
+    input.select();
+    if (engine) return;
+    try {
+      const url = '/pagefind/pagefind.js';
+      engine = await import(/* @vite-ignore */ url);
+      await engine.init();
+      if (input.value) run();
+    } catch {
+      engine = undefined;
+      status.textContent = 'Search works on the built site. Run "npm run build", then "npm run preview".';
+    }
+  };
+
+  const run = async () => {
+    const term = input.value.trim();
+    if (!engine) return;
+    if (!term) { list.replaceChildren(); status.textContent = ''; return; }
+    const found = await engine.debouncedSearch(term, {}, 140);
+    if (!found) return; // a newer search replaced this one
+    const pages = await Promise.all(found.results.slice(0, 8).map((r: any) => r.data()));
+    status.textContent = pages.length ? '' : `Nothing found for “${term}”.`;
+    list.replaceChildren(...pages.map((page: any) => {
+      const hit = page.sub_results?.[0] ?? page;
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = hit.url;
+      const title = document.createElement('strong');
+      title.textContent = hit.title === page.meta.title ? page.meta.title : `${hit.title} · ${page.meta.title}`;
+      const text = document.createElement('p');
+      text.innerHTML = hit.excerpt; // Pagefind escapes this and adds only <mark>
+      a.append(title, text);
+      li.append(a);
+      return li;
+    }));
+  };
+
+  document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', open));
+  input.addEventListener('input', run);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); box.close(); } // browsers would only clear the field
+    if (e.key === 'Enter') { e.preventDefault(); list.querySelector('a')?.click(); }
+  });
+  list.addEventListener('click', () => box.close());
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  addEventListener('keydown', (e) => {
+    const typing = (e.target as Element).closest?.('input, textarea, [contenteditable]');
+    if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); open(); }
+  });
+</script>

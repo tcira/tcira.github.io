@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { bibtexFor, doiUrl, filled, LAB_AUTHORS, PUBLICATION_TYPES } from '../lib/content';
+import Arrow from './Arrow.astro';
+
+interface Props { entry: CollectionEntry<'publications'>; compact?: boolean }
+const { entry, compact = false } = Astro.props;
+const d = entry.data;
+const links = [
+  filled(d.doi) && { label: 'DOI', href: doiUrl(d.doi) },
+  filled(d.pdf) && { label: 'PDF', href: d.pdf },
+  filled(d.code) && { label: 'Code', href: d.code },
+].filter((l) => !!l);
+---
+<article class="pub rise" data-tags={compact ? undefined : JSON.stringify([d.type])}>
+  <h3 id={compact ? undefined : entry.slug}>{compact ? <a href={`/publications#${entry.slug}`}>{d.title}</a> : d.title}</h3>
+  <div class="body">
+    <p class="authors">
+      {d.authors.map((a, i) => <Fragment>{i > 0 && ', '}{LAB_AUTHORS.includes(a) ? <b>{a}</b> : a}</Fragment>)}
+    </p>
+    <p class="venue">{d.venue}, {d.year}</p>
+    {!compact && (
+      <>
+        <p class="facts"><span>{PUBLICATION_TYPES[d.type]}</span><span>{d.status}</span></p>
+        <div class="actions">
+          {links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}<Arrow out /></a>)}
+          <button type="button" data-copy={bibtexFor(entry)}>Copy BibTeX</button>
+        </div>
+      </>
+    )}
+  </div>
+</article>
+
+<style>
+  .pub { display: grid; gap: 16px clamp(28px, 4vw, 64px); padding: clamp(26px, 3vw, 40px) 0; border-top: 1px solid var(--line); }
+  .pub[hidden] { display: none; }
+  .pub > * { min-width: 0; }
+  h3 { text-wrap: pretty; }
+  h3 a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .5s var(--ease); }
+  h3 a:hover { background-size: 100% 2px; }
+  .authors b { font-weight: 640; }
+  .authors, .venue { font-size: 1rem; line-height: 1.5; }
+  .venue { color: var(--muted); font-style: italic; margin-top: 6px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 14px; font: 560 .9rem/1.5 var(--font-heading); }
+  .facts span + span { color: var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .actions > * { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: none; font: 560 .9rem/1 var(--font-heading); text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+  .actions > *:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+  details { margin-top: 10px; }
+  summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; font: 600 .95rem/1 var(--font-heading); }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: ''; width: 11px; height: 11px; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; transition: rotate .3s var(--ease); }
+  details[open] summary::before { rotate: 45deg; }
+  .abstract { max-width: 64ch; padding-bottom: 6px; }
+  @media (min-width: 900px) { .pub { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+</style>

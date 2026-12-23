@@ -1,0 +1,48 @@
+---
+import Mark from './Mark.astro';
+const groups = [
+  { title: 'Research', links: [['Publications', '/publications'], ['Projects', '/projects'], ['Collaborations', '/collaborations']] },
+  { title: 'The lab', links: [['Team', '/team'], ['Updates', '/updates'], ['AI News', '/ai-news'], ['Blogs', '/blogs']] },
+  { title: 'Follow', links: [['GitHub', 'https://github.com/tcira'], ['LinkedIn', 'https://www.linkedin.com/company/tcira'], ['Facebook', 'https://www.facebook.com/tcira.lab'], ['RSS feed', '/rss.xml']] },
+];
+const email = 'tcira.official@gmail.com';
+---
+<footer class="site-footer">
+  <img class="seal-art" src="/images/seal/footer.svg" alt="" width="800" height="800" loading="lazy" />
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="name"><Mark size={56} />The Center for Innovation and Research in AI</p>
+        <p class="mail"><a href={`mailto:${email}`}>{email}</a><button type="button" data-copy={email}>Copy</button></p>
+      </div>
+      <nav aria-label="Footer">
+        {groups.map((g) => (
+          <div>
+            <h2>{g.title}</h2>
+            <ul>{g.links.map(([label, href]) => <li><a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{label}</a></li>)}</ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <p class="legal">&copy; {new Date().getFullYear()} TCIRA. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { position: relative; overflow: clip; background: var(--footer); color: #fff; padding: clamp(64px, 8vw, 112px) 0 28px; font-family: var(--font-heading); }
+  .seal-art { position: absolute; width: clamp(420px, 56vw, 820px); max-width: none; left: 50%; top: calc(100% - clamp(170px, 20vw, 300px)); translate: -50% 0; opacity: .2; animation: turn 260s linear infinite; }
+  @keyframes turn { to { rotate: 360deg; } }
+  .wrap { position: relative; }
+  .top { display: grid; gap: 56px; }
+  .name { display: grid; gap: 22px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); font-weight: 620; font-stretch: 112%; line-height: 1.16; letter-spacing: -.015em; max-width: 17ch; }
+  .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 26px; }
+  .mail a { overflow-wrap: anywhere; }
+  .mail button { min-height: 44px; padding: 0 16px; border: 1px solid rgb(255 255 255 / .4); border-radius: 999px; background: none; cursor: pointer; font-size: .88rem; }
+  .mail button:hover { background: #fff; color: var(--navy); }
+  nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 36px 24px; }
+  h2 { font-size: 1rem; font-weight: 640; font-stretch: 100%; letter-spacing: 0; margin-bottom: 10px; }
+  li a { display: inline-flex; align-items: center; min-height: 40px; color: #C9D4E4; text-decoration: none; }
+  li a:hover { color: #fff; text-decoration: underline; }
+  .legal { margin-top: clamp(80px, 12vw, 170px); font-size: .88rem; color: #C9D4E4; }
+  @media (min-width: 900px) { .top { grid-template-columns: 5fr 6fr; } }
+</style>
